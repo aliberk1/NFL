@@ -81,7 +81,9 @@ def main():
     h_holm = cmp.set_index("model").loc[[best[s] for s in ["Combine+Takip+Draft"]], "p_holm"].iloc[0]
     better = cmp.set_index("model").loc[best["Combine+Takip+Draft"], "r2_diff_folds"] > 0
     verdict = ("DESTEKLENDİ" if not (better and h_holm < 0.05) else "DESTEKLENMEDİ")
-    md = lambda d, **k: d.to_markdown(**k)
+    def md(d, **kwargs):
+        return d.to_markdown(**kwargs)
+
     L = ["# A2: Sezon başına snap sayısı tahmini (regresyon)\n",
          "Bu dosya `nfl/gorev_a2.py` tarafından otomatik üretilir. Tasarım: `TASARIM.md`.\n",
          f"- Oyuncu: {len(df)}; hedef = (hücum + savunma snap) / oynanabilir sezon; "
@@ -90,7 +92,7 @@ def main():
          "## Sonuçlar\n", md(summary.round(3)) + "\n", "![Özellik seti](ozellik_seti.png)\n",
          "![Tahmin ve gerçek](tahmin_gercek.png)\n",
          f"**Friedman testi:** χ² = {fr[0]:.1f}, p = {fr[1]:.2e}\n",
-         f"## Hipotez H-A2\n",
+         "## Hipotez H-A2\n",
          f"Referans: **{ref}**. Combine/Takip bilgisinin Draft modelinin R²'sini anlamlı biçimde "
          f"artırmayacağı öngörülmüştü. Sonuç: **{verdict}**.\n",
          md(cmp.drop(columns="reference").round(4), index=False) + "\n",
