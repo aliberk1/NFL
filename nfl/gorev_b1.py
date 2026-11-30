@@ -9,7 +9,6 @@ import warnings
 
 import numpy as np
 import pandas as pd
-from sklearn.metrics import roc_auc_score
 
 from . import grafikler as G
 from .degerlendirme import (bootstrap_ci, compare_to_reference, cv_splits, friedman, metrics,
@@ -130,7 +129,9 @@ def main():
     supported = any(d > 0 and p < 0.05 for s, (d, p) in gains.items() if "Çaylak" in s)
     verdict = "DESTEKLENDİ" if supported else "DESTEKLENMEDİ"
 
-    md = lambda d, **k: d.to_markdown(**k)
+    def md(d, **kwargs):
+        return d.to_markdown(**kwargs)
+
     L = ["# B1: Çaylak sezonundan sonraki sezonu tahmin\n",
          "Bu dosya `nfl/gorev_b1.py` tarafından otomatik üretilir. Tasarım: `TASARIM.md`.\n",
          "## Hedef\n",
@@ -143,7 +144,7 @@ def main():
          "## Sonuçlar (5-katlı × 5 tekrar)\n", md(summary.round(3)) + "\n",
          "![Özellik seti](ozellik_seti.png)\n", "![ROC ve PR](roc_pr.png)\n",
          f"**Friedman testi:** χ² = {fr[0]:.1f}, p = {fr[1]:.2e}\n",
-         f"## Hipotez H-B1\n",
+         "## Hipotez H-B1\n",
          f"Referans: **{ref}**. Çaylak sezonu bilgisinin AUC'yi anlamlı biçimde artıracağı "
          f"öngörülmüştü (Holm p < 0.05). Sonuç: **{verdict}**.\n",
          md(cmp.drop(columns="reference").round(4), index=False) + "\n",

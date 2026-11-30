@@ -332,7 +332,9 @@ def main():
 
     cnn_better = time_df.iloc[0]["macro_f1"] > time_df.iloc[1]["macro_f1"]
     verdict = "DESTEKLENDİ" if (cnn_better and p_mc < 0.05) else "DESTEKLENMEDİ"
-    md = lambda x, **k: x.to_markdown(**k)
+    def md(x, **kwargs):
+        return x.to_markdown(**kwargs)
+
     L = ["# C1: Maç hareket kaydından rota tanıma\n",
          "Bu dosya `nfl/gorev_c1.py` tarafından otomatik üretilir. Tasarım: `TASARIM.md`.\n",
          f"- {len(y)} oyuncu-oyun, {len(np.unique(d['nfl_id']))} oyuncu, {len(classes)} sınıf "

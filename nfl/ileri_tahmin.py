@@ -150,11 +150,13 @@ def main():
 
 
 def write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial, best, n_folds):
-    md = lambda d, **k: d.to_markdown(**k)
+    def md(d, **kwargs):
+        return d.to_markdown(**kwargs)
+
     L = ["# Gelecek tahmini: ilk 3 sezonda kalıcı starter olacak mı?\n",
          "Bu dosya `nfl/ileri_tahmin.py` tarafından otomatik üretilir.\n",
          "## Tasarım (sonuçlar görülmeden belirlendi)\n",
-         f"- **Hedef:** ilk 3 sezonda (51 maç) en az %50 maçta ilk 11'de başlamak.",
+         "- **Hedef:** ilk 3 sezonda (51 maç) en az %50 maçta ilk 11'de başlamak.",
          f"- **Eğitim/doğrulama:** yalnızca 3 sezonu tamamen gözlenen 2023 sınıfı: "
          f"{len(train)} oyuncu, {y.sum()} pozitif (%{100 * y.mean():.1f}).",
          f"- **Doğrulama:** tabakalı 5-katlı çapraz doğrulama × 10 tekrar ({n_folds} test).",
@@ -177,7 +179,7 @@ def write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial,
          f"{len(pred)} oyuncu. Sonuç 2024 sınıfı için 2026, 2025 sınıfı için 2027 sezonu "
          "sonunda belli olacak; bu tahminlerin doğruluğu bugün ölçülemez. Tam liste: "
          "`gelecek_tahminleri.csv`.\n",
-         f"**Seçilen modele göre en yüksek olasılıklı 15 oyuncu:**\n",
+         "**Seçilen modele göre en yüksek olasılıklı 15 oyuncu:**\n",
          md(pred[["display_name", "draft_year", "nfl_position", "draft_overall_pick",
                   "simdiye_kadar_oran", chosen]].head(15).round(3), index=False) + "\n",
          "### Kısmi tutarlılık (doğrulama değildir)\n",
