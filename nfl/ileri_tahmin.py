@@ -13,6 +13,7 @@ Rules fixed before looking at results:
 Run from the repo root:
     .venv-ml/bin/python -m nfl.ileri_tahmin
 """
+import argparse
 import json
 import time
 import warnings
@@ -57,7 +58,14 @@ def experiments(sets):
     return E
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Üç sezonluk NFL tahminini üret.")
+    parser.add_argument("--quick", action="store_true",
+                        help="Duman çalıştırması için doğrulama tekrarlarını azalt.")
+    args = parser.parse_args(argv)
+    global OUT_DIR
+    OUT_DIR = OUT / ("ileri_tahmin_quick" if args.quick else "ileri_tahmin")
+    n_repeats = 1 if args.quick else 10
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = load_players()
@@ -72,7 +80,7 @@ def main():
     print(f"Eğitim: {TRAIN_CLASS} sınıfı {len(train)} oyuncu, {y.sum()} pozitif", flush=True)
 
     # ---- 1. validation inside the 2023 class
-    splits = cv_splits(y, n_splits=5, n_repeats=10, seed=42)
+    splits = cv_splits(y, n_splits=5, n_repeats=n_repeats, seed=42)
     fold_df, oof = run_cv(E, ctx, splits)
     summary = summarize(fold_df)
     ci = {m: bootstrap_ci(y, np.nanmean(oof[m], axis=0)) for m in oof}
@@ -139,17 +147,22 @@ def main():
     G.calibration(y, {m: np.nanmean(oof[m], axis=0) for m in [chosen, ref]},
                   OUT_DIR / "kalibrasyon.png")
 
-    write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial, best, len(splits))
-    json.dump(dict(train_players=int(len(train)), train_pos=int(y.sum()),
-                   future_players=int(len(pred)), chosen=chosen, reference=ref,
-                   seconds=round(time.time() - t0)),
-              open(OUT_DIR / "calisma.json", "w"), indent=2, ensure_ascii=False)
+    write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial, best,
+                 len(splits), n_repeats)
+    (OUT_DIR / "calisma.json").write_text(
+        json.dumps(dict(train_players=int(len(train)), train_pos=int(y.sum()),
+                        future_players=int(len(pred)), chosen=chosen, reference=ref,
+                        quick=args.quick, n_repeats=n_repeats,
+                        seconds=round(time.time() - t0)), indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
     print(summary[["auc_mean", "auc_std", "auc_ci_low", "auc_ci_high", "brier_mean"]].round(3).to_string())
     print(time_check.round(3).to_string(index=False))
     print(f"Bitti: {OUT_DIR}  ({time.time() - t0:.0f}s)")
 
 
-def write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial, best, n_folds):
+def write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial, best,
+                 n_folds, n_repeats):
     def md(d, **kwargs):
         return d.to_markdown(**kwargs)
 
@@ -159,7 +172,7 @@ def write_report(train, y, summary, cmp, chosen, ref, time_check, pred, partial,
          "- **Hedef:** ilk 3 sezonda (51 maç) en az %50 maçta ilk 11'de başlamak.",
          f"- **Eğitim/doğrulama:** yalnızca 3 sezonu tamamen gözlenen 2023 sınıfı: "
          f"{len(train)} oyuncu, {y.sum()} pozitif (%{100 * y.mean():.1f}).",
-         f"- **Doğrulama:** tabakalı 5-katlı çapraz doğrulama × 10 tekrar ({n_folds} test).",
+         f"- **Doğrulama:** tabakalı 5-katlı çapraz doğrulama × {n_repeats} tekrar ({n_folds} test).",
          "- **Model seçimi:** en yüksek ortalama AUC; referans en iyi draft-only model.",
          "- **Girdiler:** yalnızca draft öncesi bilgiler (draft, combine, combine takip özeti). "
          "Oyuncunun NFL'de oynadığı sezonlar girdi değildir.",

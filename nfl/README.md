@@ -10,13 +10,38 @@ teslim kodundan (`submission*/`, `scripts/`) ve Streamlit uygulamasından (`app/
 ## Kurulum
 
 Ham veri `data/nfl-big-data-bowl-2027/` altında olmalı (`.gitignore` gereği depoda yok).
+NFL analiz ortamı Python 3.11 kullanır.
 
-```bash
-python3 -m venv .venv-ml
-.venv-ml/bin/pip install -r requirements-ml.txt
+macOS / Linux, repo kökünden:
+
+```sh
+python3.11 -m venv .venv-ml
+.venv-ml/bin/python -m pip install -r requirements-ml.txt
+.venv-ml/bin/python -m nfl.hepsi
 ```
 
-## Çalıştırma (repo kökünden)
+Windows PowerShell, repo kökünden:
+
+```powershell
+py -3.11 -m venv .venv-ml
+.\.venv-ml\Scripts\python.exe -m pip install -r requirements-ml.txt
+.\.venv-ml\Scripts\python.exe -m nfl.hepsi
+```
+
+Tüm görevleri daha kısa bir duman çalıştırmasıyla doğrulamak için komuta `--quick` ekleyin.
+Bu seçenek analiz tekrarlarını/katmanlarını ve CNN epoch sayısını azaltır; çıktıları ayrı
+`*_quick/` klasörlerine yazar, tam çalıştırma sonuçlarını ezmez.
+
+## Tek komutla tüm analizler
+
+| Komut | Görev | Süre (M4, MPS) |
+|---|---|---|
+| `.venv-ml/bin/python -m nfl.hepsi` | Tüm görevleri sırayla çalıştırır; özet `nfl/ciktilar/calisma_ozeti.json` dosyasına yazılır | ~41 dk |
+| `.venv-ml/bin/python -m nfl.hepsi --quick` | Tüm görevlerin hızlı duman çalıştırması (CNN 2 epoch) | Donanıma/veriye bağlı |
+
+Herhangi bir görev başarısız olursa hatalı adım bildirilir ve hat çalışması durur.
+
+## Tekil görevler (repo kökünden)
 
 | Komut | Görev | Süre (M4, MPS) |
 |---|---|---|
@@ -40,4 +65,5 @@ Her görev `nfl/ciktilar/<görev>/` altına `RAPOR.md`, CSV tabloları ve PNG gr
 | `modeller.py` | sklearn sınıflandırıcı/regresörler, set-of-sequences 1D-CNN (PyTorch) |
 | `degerlendirme.py` | Tekrarlı CV, metrikler, Friedman, Nadeau-Bengio t-testi, Holm, bootstrap |
 | `grafikler.py` | Rapor grafikleri (sabit renk sırası) |
-| `gorev_a.py`, `ileri_tahmin.py`, `gorev_a2.py`, `gorev_b1.py`, `gorev_c1.py` | Görev betikleri |
+| `hepsi.py` | Tüm görevleri sıralı çalıştıran giriş noktası |
+| `gorev_a.py`, `ileri_tahmin.py`, `gorev_a2.py`, `gorev_b1.py`, `gorev_c1.py` | Tekil görev betikleri |

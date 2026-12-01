@@ -3,6 +3,7 @@
 Run from the repo root:
     .venv-ml/bin/python -m nfl.gorev_a2
 """
+import argparse
 import json
 import time
 import warnings
@@ -27,7 +28,14 @@ ALGOS = ["Ridge", "kNN", "SVR", "RandomForest", "GradBoost", "MLP"]
 COLS = ("r2", "mae", "rmse", "spearman")
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Sezon başına snap regresyon görevini çalıştır.")
+    parser.add_argument("--quick", action="store_true",
+                        help="Duman çalıştırması için CV tekrarlarını azalt.")
+    args = parser.parse_args(argv)
+    global OUT_DIR
+    OUT_DIR = OUT / ("gorev_a2_quick" if args.quick else "gorev_a2")
+    n_repeats = 1 if args.quick else 5
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = load_players()
@@ -44,7 +52,7 @@ def main():
 
     quart = pd.qcut(pd.Series(y).rank(method="first"), 4, labels=False).to_numpy()
     strata = df["draft_year"].to_numpy() * 10 + quart
-    splits = cv_splits(strata, n_splits=5, n_repeats=5)
+    splits = cv_splits(strata, n_splits=5, n_repeats=n_repeats)
     print(f"{len(df)} oyuncu; hedef ortalaması {y.mean():.0f} snap/sezon; "
           f"{len(E)} model × {len(splits)} katman", flush=True)
 
@@ -88,7 +96,7 @@ def main():
          "Bu dosya `nfl/gorev_a2.py` tarafından otomatik üretilir. Tasarım: `TASARIM.md`.\n",
          f"- Oyuncu: {len(df)}; hedef = (hücum + savunma snap) / oynanabilir sezon; "
          f"ortalama {y.mean():.0f}, medyan {np.median(y):.0f}, sıfır olan {int((y == 0).sum())} oyuncu.",
-         f"- 5-katlı × 5 tekrar ({len(splits)} test); ana ölçüt R².\n",
+         f"- 5-katlı × {n_repeats} tekrar ({len(splits)} test); ana ölçüt R².\n",
          "## Sonuçlar\n", md(summary.round(3)) + "\n", "![Özellik seti](ozellik_seti.png)\n",
          "![Tahmin ve gerçek](tahmin_gercek.png)\n",
          f"**Friedman testi:** χ² = {fr[0]:.1f}, p = {fr[1]:.2e}\n",
@@ -100,8 +108,12 @@ def main():
          "- Hedef kariyer toplamlarından hesaplanır; sezonlara bölünmüş değildir.",
          "- Snap sayısının dağılımı çarpıktır (çok sayıda sıfır); R² bu yapıdan etkilenir."]
     (OUT_DIR / "RAPOR.md").write_text("\n".join(L), encoding="utf-8")
-    json.dump(dict(n=int(len(df)), reference=ref, verdict=verdict, seconds=round(time.time() - t0)),
-              open(OUT_DIR / "calisma.json", "w"), indent=2, ensure_ascii=False)
+    (OUT_DIR / "calisma.json").write_text(
+        json.dumps(dict(n=int(len(df)), reference=ref, verdict=verdict, quick=args.quick,
+                        n_repeats=n_repeats, seconds=round(time.time() - t0)),
+                   indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
     print(summary[["r2_mean", "r2_std", "mae_mean", "spearman_mean"]].round(3).to_string())
     print(f"H-A2: {verdict}\nBitti: {OUT_DIR}  ({time.time() - t0:.0f}s)")
 

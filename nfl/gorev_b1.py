@@ -3,6 +3,7 @@
 Run from the repo root:
     .venv-ml/bin/python -m nfl.gorev_b1
 """
+import argparse
 import json
 import time
 import warnings
@@ -70,7 +71,14 @@ def experiments(sets):
     return E
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Çaylak sezonu tahmin görevini çalıştır.")
+    parser.add_argument("--quick", action="store_true",
+                        help="Duman çalıştırması için CV tekrarlarını azalt.")
+    args = parser.parse_args(argv)
+    global OUT_DIR
+    OUT_DIR = OUT / ("gorev_b1_quick" if args.quick else "gorev_b1")
+    n_repeats = 1 if args.quick else 5
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     df = build()
@@ -83,7 +91,7 @@ def main():
     print(f"{len(data)} oyuncu (2023+2024 sınıfları), {y.sum()} pozitif; {len(E)} model", flush=True)
 
     # ---- 1. repeated CV
-    splits = cv_splits(y * 10000 + cohort, n_splits=5, n_repeats=5)
+    splits = cv_splits(y * 10000 + cohort, n_splits=5, n_repeats=n_repeats)
     fold_df, oof = run_cv(E, ctx, splits)
     summary = summarize(fold_df)
     ci = {m: bootstrap_ci(y, np.nanmean(oof[m], axis=0)) for m in oof}
@@ -141,7 +149,7 @@ def main():
          f"{y.sum()} pozitif (%{100 * y.mean():.1f}).",
          f"- Çaylak sezonunda normal sezon kaydı olmayan oyuncu: "
          f"{int((data['rk_snaps'] == 0).sum())}.\n",
-         "## Sonuçlar (5-katlı × 5 tekrar)\n", md(summary.round(3)) + "\n",
+         f"## Sonuçlar (5-katlı × {n_repeats} tekrar)\n", md(summary.round(3)) + "\n",
          "![Özellik seti](ozellik_seti.png)\n", "![ROC ve PR](roc_pr.png)\n",
          f"**Friedman testi:** χ² = {fr[0]:.1f}, p = {fr[1]:.2e}\n",
          "## Hipotez H-B1\n",
@@ -159,9 +167,12 @@ def main():
          "- Hedef göreli bir tanımdır (sınıf ve pozisyon içinde ilk %25); \"starter\" ile aynı değildir.",
          "- Eğitim verisi iki draft sınıfıdır."]
     (OUT_DIR / "RAPOR.md").write_text("\n".join(L), encoding="utf-8")
-    json.dump(dict(n=int(len(data)), pos=int(y.sum()), reference=ref, chosen=chosen,
-                   verdict=verdict, seconds=round(time.time() - t0)),
-              open(OUT_DIR / "calisma.json", "w"), indent=2, ensure_ascii=False)
+    (OUT_DIR / "calisma.json").write_text(
+        json.dumps(dict(n=int(len(data)), pos=int(y.sum()), reference=ref, chosen=chosen,
+                        verdict=verdict, quick=args.quick, n_repeats=n_repeats,
+                        seconds=round(time.time() - t0)), indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
     print(summary[["auc_mean", "auc_std", "auc_ci_low", "auc_ci_high", "ap_mean"]].round(3).to_string())
     print(time_test[["model", "auc", "ap"]].round(3).to_string(index=False))
     print(f"H-B1: {verdict}\nBitti: {OUT_DIR}  ({time.time() - t0:.0f}s)")
