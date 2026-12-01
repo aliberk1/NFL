@@ -1,11 +1,14 @@
-# NFL projesi (nfl/) ortamı. Python 3.9.6 üzerinde doğrulandı (macOS, Apple M4).
-# Kurulum:  python3 -m venv .venv-ml && .venv-ml/bin/pip install -r requirements-ml.txt
-# Not: requirements.txt numpy 2.2.6 ister ve Python >= 3.10 gerektirir; bu dosya 3.9 uyumlu sürümleri sabitler.
-numpy==2.0.2
+# NFL projesi (nfl/) ortamı. Python 3.11 varsayılandır; Python 3.9 sürümleri,
+# karşılaştırma çalıştırmaları için işaretçilerle korunur.
+numpy==2.2.6; python_version >= "3.10"
+numpy==2.0.2; python_version < "3.10"
 pandas==2.2.3
-scikit-learn==1.6.1
-scipy==1.13.1
-matplotlib==3.9.4
+scikit-learn==1.7.2; python_version >= "3.10"
+scikit-learn==1.6.1; python_version < "3.10"
+scipy==1.15.3; python_version >= "3.10"
+scipy==1.13.1; python_version < "3.10"
+matplotlib==3.10.9; python_version >= "3.10"
+matplotlib==3.9.4; python_version < "3.10"
 torch==2.8.0
 pyarrow==21.0.0
 statsmodels==0.14.6

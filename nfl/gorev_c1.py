@@ -7,6 +7,7 @@ centre (an approximation of "inside": tracking has no ball position).
 Run from the repo root:
     .venv-ml/bin/python -m nfl.gorev_c1
 """
+import argparse
 import json
 import time
 import warnings
@@ -263,7 +264,15 @@ def plot_examples(seq, mask, route, classes, path):
     plt.close(fig)
 
 
-def main():
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Maç hareket kaydından rota tanıma görevini çalıştır.")
+    parser.add_argument("--quick", action="store_true",
+                        help="İki katmanlı doğrulama ve iki CNN epoch ile duman çalıştırması yap.")
+    args = parser.parse_args(argv)
+    global OUT_DIR
+    OUT_DIR = OUT / ("gorev_c1_quick" if args.quick else "gorev_c1")
+    n_splits = 2 if args.quick else 5
+    cnn_epochs = 2 if args.quick else 40
     t0 = time.time()
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     d = build_sequences()
@@ -281,12 +290,15 @@ def main():
 
     def run(name, tr, te, seed):
         if name == "1D-CNN":
-            return fit_predict_cnn(seq, mask, y, tr, te, len(classes), seed)
+            return fit_predict_cnn(seq, mask, y, tr, te, len(classes), seed,
+                                   epochs=cnn_epochs)
         return fit_predict_features(name, F, y, tr, te, seed)
 
-    # ---- 1. grouped 5-fold by player
+    # ---- 1. grouped cross-validation by player
     rows = []
-    for fold, (tr, te) in enumerate(GroupKFold(n_splits=5).split(F, y, groups=d["nfl_id"])):
+    for fold, (tr, te) in enumerate(
+        GroupKFold(n_splits=n_splits).split(F, y, groups=d["nfl_id"])
+    ):
         for name in names:
             t1 = time.time()
             p = run(name, tr, te, fold)
@@ -340,9 +352,11 @@ def main():
          f"- {len(y)} oyuncu-oyun, {len(np.unique(d['nfl_id']))} oyuncu, {len(classes)} sınıf "
          f"({', '.join(classes)}). 300'den az örnekli rotalar DİĞER: {', '.join(rare)}.",
          f"- Girdi: snap anından itibaren {T} kare (3,5 sn); en az {MIN_FRAMES} karesi olan kayıtlar.",
+         f"- 1D-CNN epoch üst sınırı: {cnn_epochs}.",
          "- İç/dış yönü saha merkezine göre yaklaşık belirlenir (hareket kaydında top konumu yok).\n",
          "![Örnek rotalar](ornek_rotalar.png)\n",
-         "## 1. Oyuncuya göre gruplu 5-katlı doğrulama\n", md(summary.round(3)) + "\n",
+         f"## 1. Oyuncuya göre gruplu {n_splits}-katlı doğrulama\n",
+         md(summary.round(3)) + "\n",
          "### 1D-CNN ile diğer modellerin farkı (düzeltilmiş t-testi + Holm)\n",
          md(tests.round(4), index=False) + "\n",
          "## 2. Zaman testi: 2023–2024 ile eğit, 2025'te test et\n", md(time_df.round(3), index=False) + "\n",
@@ -356,9 +370,13 @@ def main():
          "- Model yalnız tek oyuncunun hareketini görür; savunmacı ve top konumu yoktur.",
          "- Rota etiketlerinin nasıl üretildiği veri setinde açıklanmamıştır."]
     (OUT_DIR / "RAPOR.md").write_text("\n".join(L), encoding="utf-8")
-    json.dump(dict(n=int(len(y)), classes=classes, best_feature_model=best_feat, verdict=verdict,
-                   seconds=round(time.time() - t0)), open(OUT_DIR / "calisma.json", "w"),
-              indent=2, ensure_ascii=False)
+    (OUT_DIR / "calisma.json").write_text(
+        json.dumps(dict(n=int(len(y)), classes=classes, best_feature_model=best_feat,
+                        verdict=verdict, quick=args.quick, n_splits=n_splits,
+                        cnn_epochs=cnn_epochs, seconds=round(time.time() - t0)),
+                   indent=2, ensure_ascii=False),
+        encoding="utf-8",
+    )
     print(summary.round(3).to_string())
     print(time_df.round(3).to_string(index=False))
     print(f"McNemar p={p_mc:.2e}  H-C1: {verdict}\nBitti: {OUT_DIR}  ({time.time() - t0:.0f}s)")

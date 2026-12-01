@@ -264,9 +264,12 @@ def main():
 
     write_report(out, df, res, dict(n_rep=n_rep, sens=sens, pos_auc=pos_auc, pos_cnt=pos_cnt,
                                     honors=honors, imp=imp))
-    json.dump(dict(n_players=int(len(df)), targets={t: int(df[t].sum()) for t in TARGETS},
-                   n_folds=len(s["splits"]), seconds=round(time.time() - t0)),
-              open(out / "calisma.json", "w"), indent=2)
+    (out / "calisma.json").write_text(
+        json.dumps(dict(n_players=int(len(df)), targets={t: int(df[t].sum()) for t in TARGETS},
+                        quick=args.quick, n_repeats=n_rep, cnn_epochs=args.cnn_epochs,
+                        n_folds=len(s["splits"]), seconds=round(time.time() - t0)), indent=2),
+        encoding="utf-8",
+    )
     print(summary[["auc_mean", "auc_std", "ap_mean", "brier_mean"]].round(3).to_string())
     print(f"Bitti: {out}  ({time.time() - t0:.0f}s)")
 
