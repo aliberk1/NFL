@@ -61,11 +61,14 @@ def test_demo_never_overwrites_other_database(demo, catalog):
 def test_demo_ui_runs_and_hides_research(demo, monkeypatch):
     monkeypatch.delenv("NFL_LLM_API_KEY", raising=False)
     monkeypatch.setattr(analytics, "research_snapshot", lambda: pytest.fail("research must stay hidden"))
+    monkeypatch.setattr(analytics, "forecast_snapshot", lambda: pytest.fail("forecasts must stay hidden"))
+    assert analytics.player_forecast(58206)["data"]["status"] == "demo_unavailable"
     app = AppTest.from_file(str(config.ROOT / "app" / "ui.py"), default_timeout=30).run()
     assert not app.exception
     assert analytics.DEMO_NOTE in [item.value for item in app.warning]
     assert not any("Gözlenen veriler" in item.value for item in app.caption)
     assert any("sağlayıcısı yapılandırılmamış" in item.value for item in app.info)
+    assert any("Kurgusal demo verisinde tahmin sonuçları bulunmaz" in item.value for item in app.info)
 
 
 def test_readiness_and_healthcheck(demo, monkeypatch):

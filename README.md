@@ -66,6 +66,7 @@ Streamlit arayüzünde:
 - Profildeki **Benzer profiller** sekmesinde aynı pozisyon grubundan Combine ölçümleri en yakın beş oyuncuyu, havuz büyüklüğü ve mesafe aralığıyla görebilirsiniz. Bu liste başarı tahmini değildir; [ileri-yıl deneyinde](docs/BENZER_OYUNCU.md) tutarlı tahmin faydası gösterilemedi.
 - Veri setinde hangi takım ve sezonların ne ölçüde temsil edildiğini görebilirsiniz.
 - **Araştırma** sekmesinde OL mirror fazlarını zaman/hız grafiğinde inceleyebilir; WR hız aktarım sonuçlarını, kohortları ve sınırlarını görebilirsiniz. Araştırma çıktıları manifestteki SHA-256 özetleriyle doğrulanır; bu sekme temel DuckDB veritabanı oluşturulmadan da açılır.
+- **Tahmin** sekmesinde oyuncu arayarak önceden üretilmiş, SHA-256 manifestiyle doğrulanan Draft / Combine / birleşik kalıcı starter olasılıklarını, gerçekleşen durumu ve 2025 sınıfı için 2026 sezon olasılıklarını inceleyebilirsiniz (uygulama içinde model eğitilmez; kurgusal demo modunda kapalıdır).
 - Bir LLM sağlayıcısı bağlayarak veri seti hakkında Türkçe sorular sorabilir, cevabın dayandığı araç çıktılarını açabilir ve konuşmayı indirebilirsiniz.
 
 **Veri akışı:** Yerel CSV dosyaları → DuckDB → analiz fonksiyonları → Streamlit arayüzü / FastAPI. Sohbet modeli, analiz araçlarının sonuçlarını kullanarak açıklama üretir.

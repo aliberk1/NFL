@@ -1,0 +1,35 @@
+{
+  "verification": {
+    "status": "passed"
+  },
+  "files": [
+    {
+      "path": "nfl/ciktilar/gorev_a/y_starter/oof_tahminler.csv",
+      "sha256": "40fa5300105c2f88eb2e4b36a4e8401cd6dd784b424bc5618867ec39441867f6"
+    },
+    {
+      "path": "nfl/ciktilar/gorev_a/y_starter/ozet.csv",
+      "sha256": "f35b235638de679e77c2afb816437515beb9ecee97fc357f2c5cf51def5273d5"
+    },
+    {
+      "path": "nfl/ciktilar/ileri_tahmin/gelecek_tahminleri.csv",
+      "sha256": "4d0063fb56f5f025e6b2a448181c135d7aa184c05810564dc5e5d1ecbf097bcc"
+    },
+    {
+      "path": "nfl/ciktilar/ileri_tahmin/ozet.csv",
+      "sha256": "7ea39a9d694aaa84738a47f63d8447613058660a95e65dddcd714a26a251117a"
+    },
+    {
+      "path": "nfl/ciktilar/ileri_tahmin/zaman_kontrolu_2024.csv",
+      "sha256": "b619314d5c67e9fbe5aedef3d81ab7bd6f99a340876be66151ee0437ec9f2f26"
+    },
+    {
+      "path": "nfl/ciktilar/gorev_b1/tahmin_2026.csv",
+      "sha256": "2789f933cdbd166e27066682ca580e433f1cf6fd5db22711bfaea4eaad56cb20"
+    },
+    {
+      "path": "nfl/ciktilar/gorev_b1/ozet.csv",
+      "sha256": "a31b2736d5ffd78143e609706c112d937ea73f70a1402200ff0fc94bfe245db9"
+    }
+  ]
+}
