@@ -70,6 +70,15 @@ def similar(player_id: int):
     return analytics.similar_players(player_id)
 
 
+@app.get("/players/{player_id}/forecast")
+def forecast(player_id: int):
+    try:
+        return analytics.player_forecast(player_id)
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("forecast_api_unavailable", extra={"event": "forecast_api_unavailable", "error_type": type(exc).__name__})
+        raise HTTPException(503, "Tahmin çıktıları şu anda doğrulanamıyor veya bulunmuyor.") from exc
+
+
 @app.post("/chat")
 def chat(request: ChatRequest, http: Request):
     try:

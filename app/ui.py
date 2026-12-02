@@ -391,6 +391,180 @@ def show_research():
         show_similarity_study(similarity_results)
 
 
+def _fmt_pct(value):
+    if value is None:
+        return "Bilgi yok"
+    return f"%{value * 100:.1f}".replace(".", ",")
+
+
+def _fmt_decimal(value, digits=3):
+    if value is None:
+        return "—"
+    return f"{value:.{digits}f}".replace(".", ",")
+
+
+def _draft_summary(player):
+    if player.get("undrafted"):
+        return "Draft edilmedi"
+    draft_round = player.get("draft_round")
+    overall = player.get("draft_overall_pick")
+    if draft_round and overall:
+        return f"{draft_round}. tur · {overall}. genel sıra"
+    if overall:
+        return f"{overall}. genel sıra"
+    return "Draft bilgisi yok"
+
+
+def show_player_forecast(payload):
+    data = payload["data"]
+    if data.get("status") != "ok":
+        st.info(data.get("message", "Bu oyuncu için tahmin bilgisi bulunamadı."))
+        return
+
+    player = data["player"]
+    pre_draft = data.get("pre_draft_forecast")
+    outcome = data["outcome"]
+    b1 = data.get("next_season_2026_forecast")
+
+    with st.container(border=True):
+        st.markdown(f"### {player['display_name']}")
+        draft_year = player.get("draft_year") or "Bilinmiyor"
+        st.caption(
+            f"{position_label(player.get('nfl_position'))} · {draft_year} draft sınıfı · {_draft_summary(player)}"
+        )
+
+        if pre_draft:
+            mode_label = (
+                "Draft öncesi 3 sezonluk gelecek tahmini"
+                if pre_draft["mode"] == "forward_3_season"
+                else "Draft öncesi çapraz doğrulama (OOF) tahmini"
+            )
+            st.markdown(f"#### {mode_label}")
+            st.caption(f"Hedef: {pre_draft['target_description']}")
+            models = pre_draft["models"]
+            if models:
+                cols = st.columns(len(models))
+                for col, item in zip(cols, models):
+                    short_name = "Hepsi" if item["feature_set"].startswith("Hepsi") else item["feature_set"]
+                    col.metric(
+                        short_name,
+                        _fmt_pct(item["probability"]),
+                        help=f"{item['model']} · Doğrulama AUC: {_fmt_decimal(item['validation_auc'])}",
+                    )
+                st.table(pd.DataFrame([{
+                    "Özellik seti": item["feature_set"],
+                    "Model": item["model"],
+                    "Tahmin olasılığı": _fmt_pct(item["probability"]),
+                    "Doğrulama AUC": _fmt_decimal(item["validation_auc"]),
+                    "Brier skoru": _fmt_decimal(item["validation_brier"]),
+                } for item in models]))
+            st.info(pre_draft["validation_summary"])
+
+        st.markdown("#### Gerçekleşen durum ve sonuç takvimi")
+        outcome_cols = st.columns(3)
+        if outcome["is_final"]:
+            outcome_cols[0].metric("Gerçek sonuç", outcome["actual_label"])
+            started = outcome.get("games_started_so_far")
+            started_text = (
+                f"{started} maç ({_fmt_pct(outcome.get('start_rate_so_far'))})"
+                if started is not None else "Bilgi yok"
+            )
+            outcome_cols[1].metric("İlk 11 (3 sezon)", started_text)
+            outcome_cols[2].metric("Sonuç takvimi", f"Belli oldu ({outcome['when_known_season']})")
+        else:
+            outcome_cols[0].metric("3 sezonluk kesin sonuç", outcome["actual_label"])
+            started = outcome.get("games_started_so_far")
+            seasons_obs = outcome.get("observed_seasons")
+            so_far_text = (
+                f"{started} ilk 11 / {seasons_obs} sezon ({_fmt_pct(outcome.get('start_rate_so_far'))})"
+                if started is not None and seasons_obs is not None else "Bilgi yok"
+            )
+            outcome_cols[1].metric("Şimdiye kadar", so_far_text)
+            when_season = outcome.get("when_known_season")
+            outcome_cols[2].metric(
+                "Ne zaman belli olacak?",
+                f"{when_season} sezonu sonu" if when_season else "Bilinmiyor",
+            )
+        st.caption(outcome["when_known"])
+
+        if b1:
+            st.divider()
+            st.markdown("#### 2026 normal sezon tahmini (B1 · ilk %25 snap)")
+            st.caption(
+                f"Hedef: {b1['target_description']} · "
+                f"2025 çaylak verisi: {b1['rookie_snaps']} snap, {b1['rookie_games']} maç"
+            )
+            b1_models = b1["models"]
+            if b1_models:
+                b1_cols = st.columns(len(b1_models))
+                for col, item in zip(b1_cols, b1_models):
+                    col.metric(item["feature_set"], _fmt_pct(item["probability"]))
+                st.table(pd.DataFrame([{
+                    "Özellik seti": item["feature_set"],
+                    "Model": item["model"],
+                    "2026 olasılığı": _fmt_pct(item["probability"]),
+                    "Doğrulama AUC": _fmt_decimal(item["validation_auc"]),
+                    "Brier skoru": _fmt_decimal(item["validation_brier"]),
+                } for item in b1_models]))
+            st.caption(b1["validation_summary"])
+            st.caption(f"Sonuç takvimi: {b1['when_known']}")
+
+        st.caption(f"Uyarı: {data['disclaimer']}")
+        show_research_source(data["digests"])
+
+
+def show_forecast():
+    if analytics.is_demo():
+        st.info(
+            "Kurgusal demo verisinde tahmin sonuçları bulunmaz. Tahmin sekmesi yalnızca "
+            "gerçek yarışma verisiyle üretilmiş, manifest doğrulamalı çıktılarla çalışır."
+        )
+        return
+    try:
+        snapshot = analytics.forecast_snapshot()
+    except FileNotFoundError as exc:
+        logger.warning("forecast_unavailable", extra={"event": "forecast_unavailable", "error_type": type(exc).__name__})
+        st.info("Tahmin çıktıları bu kurulumda bulunmuyor. Model çıktıları üretildiğinde bu sekme otomatik açılır.")
+        return
+    except ValueError as exc:
+        logger.warning("forecast_manifest_failed", extra={"event": "forecast_manifest_failed", "error_type": type(exc).__name__})
+        st.error("Tahmin dosyaları manifestteki SHA-256 doğrulamasından geçemedi; doğrulanamayan tahmin verisi gösterilmiyor.")
+        return
+
+    st.subheader("Oyuncu tahminleri")
+    st.warning(analytics.FORECAST_DISCLAIMER)
+    st.caption(
+        "Uygulama içinde model eğitilmez; önceden üretilmiş ve SHA-256 manifestiyle doğrulanan CSV çıktıları salt okunur okunur."
+    )
+    search_col, year_col = st.columns([3, 1])
+    with search_col:
+        query_text = st.text_input(
+            "Tahmin için oyuncu ara",
+            placeholder="Oyuncu adı veya kimliği (ör. Will Campbell, Joe Alt, Will Anderson)",
+            key="forecast_search",
+        )
+    with year_col:
+        year_choice = st.selectbox("Draft sınıfı", ["Tümü", 2025, 2024, 2023], key="forecast_draft_year")
+
+    matches = analytics.forecast_players(
+        search=query_text,
+        draft_year=None if year_choice == "Tümü" else int(year_choice),
+        snapshot=snapshot,
+    )
+    if not matches:
+        st.info("Bu arama veya draft sınıfı için tahmin kaydı bulunamadı.")
+        return
+
+    options = {
+        f"{row['display_name']} · {row['nfl_position'] or '—'} · {row['draft_year'] or '—'} · #{row['nfl_id']}": row["nfl_id"]
+        for row in matches
+    }
+    st.caption(f"{len(matches)} oyuncu · Draft ana model olasılığına göre sıralı")
+    selected_label = st.selectbox("Oyuncu seç", list(options), key="forecast_selected_player")
+    payload = analytics.player_forecast(options[selected_label], snapshot=snapshot)
+    show_player_forecast(payload)
+
+
 st.set_page_config(page_title="NFL Veri Asistanı", page_icon="🏈", layout="wide")
 st.title("🏈 NFL Veri Asistanı")
 if analytics.is_demo():
@@ -399,13 +573,17 @@ if analytics.is_demo():
 else:
     st.caption("Yalnızca yerel dataset • Gözlenen veriler ve kaynaklı analiz • MVP 0.1")
 if not DB.exists():
-    st.info("Oyuncu analizi i\u00e7in \u00f6nce `python -m pipelines.ingest` \u00e7al\u0131\u015ft\u0131r\u0131n. Ara\u015ft\u0131rma sonu\u00e7lar\u0131 manifestlerden g\u00f6r\u00fcnt\u00fclenebilir.")
-    research, = st.tabs(["Ara\u015ft\u0131rma"])
+    st.info("Oyuncu analizi i\u00e7in \u00f6nce `python -m pipelines.ingest` \u00e7al\u0131\u015ft\u0131r\u0131n. Ara\u015ft\u0131rma ve tahmin sonu\u00e7lar\u0131 manifestlerden g\u00f6r\u00fcnt\u00fclenebilir.")
+    research, forecast = st.tabs(["Ara\u015ft\u0131rma", "Tahmin"])
     with research:
         show_research()
+    with forecast:
+        show_forecast()
     st.stop()
 
-players, research, chat, coverage = st.tabs(["Oyuncu analizi", "Ara\u015ft\u0131rma", "Sohbet", "Veri kapsam\u0131"])
+players, forecast, research, chat, coverage = st.tabs(
+    ["Oyuncu analizi", "Tahmin", "Ara\u015ft\u0131rma", "Sohbet", "Veri kapsam\u0131"]
+)
 with research:
     show_research()
 with coverage:
@@ -413,9 +591,11 @@ with coverage:
     st.warning(analytics.COVERAGE_NOTE)
     provenance = summary.get("provenance")
     if provenance:
+        version = provenance.get("data_version")
         st.caption(
-            f"Kaynak: {provenance['source']} · Yükleme (UTC): {provenance['loaded_at_utc']} "
-            f"· Veri sürümü (SHA-256): {provenance['data_version'][:12]}"
+            f"Kaynak: {provenance.get('source') or 'Bilgi yok'} "
+            f"· Yükleme (UTC): {provenance.get('loaded_at_utc') or 'Bilgi yok'} "
+            f"· Veri sürümü (SHA-256): {version[:12] if version else 'Bilgi yok'}"
         )
         st.caption("Veri kalite raporu: data/curated/quality_report.json")
     st.dataframe(summary["data"]["seasons"], hide_index=True)
@@ -514,6 +694,8 @@ with players:
             show_profile(player_id, by_id[player_id], expanded=len(selected) == 1)
     else:
         st.info("Karşılaştırmaya başlamak için arama sonucundan bir oyuncu ekle.")
+with forecast:
+    show_forecast()
 with chat:
     st.caption("Sohbet, yapılandırılmış bir LLM bağlantısı gerektirir. Oyuncu analizi ve veri kapsamı anahtarsız kullanılabilir.")
     if not provider_configured():

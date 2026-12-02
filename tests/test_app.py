@@ -436,3 +436,144 @@ def test_tool_call_limit_stops_oversized_provider_batch(monkeypatch):
     result = assistant.answer("Smith")
     assert result["evidence"] == []
     assert "sınırına ulaşıldı" in result["answer"]
+
+
+def _write_tampered_forecast_tree(root):
+    from nfl.manifest import FORECAST_FILES, build_manifest
+    import shutil
+    from app.config import ROOT as REPO_ROOT
+
+    for rel in FORECAST_FILES:
+        dst = root / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(REPO_ROOT / rel, dst)
+    manifest = build_manifest(root=root)
+    manifest["files"][0]["sha256"] = "0" * 64
+    (root / "nfl" / "ciktilar" / "manifest.json").write_text(
+        json.dumps(manifest, indent=2), encoding="utf-8"
+    )
+
+
+def test_forecast_manifest_matches_committed_outputs():
+    from nfl import manifest as forecast_manifest
+
+    assert forecast_manifest.check_manifest() is True
+    snapshot = analytics.forecast_snapshot()
+    assert len(snapshot["oof_by_id"]) == 510
+    assert len(snapshot["future_by_id"]) == 350
+    assert len(snapshot["b1_by_id"]) == 173
+    assert all(len(digest) == 64 for digest in snapshot["digests"].values())
+
+
+def test_player_forecast_2025_player_values(tmp_path, monkeypatch):
+    monkeypatch.setattr(analytics, "DB", tmp_path / "missing.duckdb")
+    payload = analytics.player_forecast(58206)
+    data = payload["data"]
+    assert payload["kind"] == "model_forecast"
+    assert data["status"] == "ok"
+    assert data["player"]["display_name"] == "Will Campbell"
+    assert data["player"]["draft_year"] == 2025
+    assert data["player"]["draft_overall_pick"] == 4
+    pre = data["pre_draft_forecast"]
+    assert pre["mode"] == "forward_3_season"
+    by_set = {m["feature_set"]: m["probability"] for m in pre["models"]}
+    assert by_set["Draft"] == pytest.approx(0.9586, abs=1e-4)
+    assert by_set["Combine"] == pytest.approx(0.8214, abs=1e-4)
+    assert by_set["Combine+Takip"] == pytest.approx(0.7329, abs=1e-4)
+    assert by_set["Hepsi (Combine+Takip+Draft)"] == pytest.approx(0.7794, abs=1e-4)
+    assert pre["validation_auc"] == pytest.approx(0.9209, abs=1e-4)
+    assert data["outcome"]["is_final"] is False
+    assert data["outcome"]["games_started_so_far"] == 13
+    assert data["outcome"]["when_known_season"] == 2027
+    b1 = data["next_season_2026_forecast"]
+    assert b1 is not None
+    assert b1["rookie_snaps"] == 782
+    assert b1["when_known_season"] == 2026
+    b1_probs = {m["feature_set"]: m["probability"] for m in b1["models"]}
+    assert b1_probs["Draft + Çaylak"] == pytest.approx(0.8874, abs=1e-4)
+    assert b1_probs["Draft"] == pytest.approx(0.9403, abs=1e-4)
+
+
+def test_player_forecast_2023_player_observed_outcome(tmp_path, monkeypatch):
+    db_path = tmp_path / "class2023.duckdb"
+    with duckdb.connect(str(db_path)) as con:
+        con.execute(
+            "CREATE TABLE players (nfl_id INTEGER, display_name VARCHAR, nfl_position VARCHAR, "
+            "draft_year INTEGER, draft_round INTEGER, draft_overall_pick INTEGER)"
+        )
+        con.execute("INSERT INTO players VALUES (55867, 'Will Anderson', 'DE', 2023, 1, 3)")
+        con.execute("CREATE TABLE combine_results (nfl_id INTEGER, draft_year INTEGER)")
+        con.execute("CREATE TABLE player_career_successes (nfl_id INTEGER, career_games_started INTEGER)")
+        con.execute("INSERT INTO player_career_successes VALUES (55867, 44)")
+    monkeypatch.setattr(analytics, "DB", db_path)
+    payload = analytics.player_forecast(55867)
+    data = payload["data"]
+    assert data["status"] == "ok"
+    assert data["player"]["display_name"] == "Will Anderson"
+    assert data["player"]["draft_round"] == 1
+    assert data["pre_draft_forecast"]["mode"] == "oof_cv"
+    by_set = {m["feature_set"]: m["probability"] for m in data["pre_draft_forecast"]["models"]}
+    assert by_set["Draft"] == pytest.approx(0.9794, abs=1e-4)
+    assert data["outcome"]["is_final"] is True
+    assert data["outcome"]["actual_starter"] is True
+    assert data["outcome"]["games_started_so_far"] == 44
+    assert data["outcome"]["when_known_season"] == 2025
+    assert data["next_season_2026_forecast"] is None
+
+
+def test_player_forecast_rejects_manifest_mismatch_and_missing_files(tmp_path, monkeypatch):
+    monkeypatch.setattr(analytics, "DB", tmp_path / "missing.duckdb")
+    monkeypatch.setattr(analytics, "ROOT", tmp_path)
+    with pytest.raises(FileNotFoundError):
+        analytics.player_forecast(58206)
+    assert TestClient(app).get("/players/58206/forecast").status_code == 503
+
+    _write_tampered_forecast_tree(tmp_path)
+    with pytest.raises(ValueError, match="SHA-256"):
+        analytics.player_forecast(58206)
+    assert TestClient(app).get("/players/58206/forecast").status_code == 503
+
+
+def test_assistant_player_forecast_tool_preserves_numeric_check(tmp_path, monkeypatch):
+    monkeypatch.setattr(analytics, "DB", tmp_path / "missing.duckdb")
+    monkeypatch.setenv("NFL_LLM_API_KEY", "test")
+    monkeypatch.setenv("NFL_LLM_MODEL", "test")
+
+    def run_chat(reply_text):
+        replies = [
+            {"role": "assistant", "content": None, "tool_calls": [{
+                "id": "call-fc", "type": "function", "function": {
+                    "name": "player_forecast", "arguments": '{"nfl_id": 58206}',
+                },
+            }]},
+            {"role": "assistant", "content": reply_text},
+        ]
+
+        class FakeClient:
+            def __init__(self, **kwargs):
+                pass
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return None
+
+            def post(self, url, headers, json):
+                import httpx
+                return httpx.Response(200, json={"choices": [{"message": replies.pop(0)}]},
+                                      request=httpx.Request("POST", url))
+
+        monkeypatch.setattr(assistant.httpx, "Client", FakeClient)
+        return assistant.answer("Will Campbell tahmini nedir?")
+
+    supported = run_chat(
+        "Will Campbell için Draft modeli olasılığı %95,9 ve kesin sonuç 2027 sezonu sonunda belli olacak. "
+        "Bu bir istatistiksel olasılıktır."
+    )
+    assert "%95,9" in supported["answer"]
+    assert "Will Campbell" in supported["answer"]
+
+    fabricated = run_chat("Will Campbell için kesin olasılık %42,7 olarak hesaplandı.")
+    assert "42,7" not in fabricated["answer"]
+    assert "doğrulayamıyorum" in fabricated["answer"]
