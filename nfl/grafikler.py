@@ -211,3 +211,29 @@ def pred_vs_actual(y, p, path, title, xlabel, ylabel):
     ax.text(lim[1], lim[1], " kusursuz tahmin", fontsize=7, color=TEXT2, va="bottom", ha="right")
     ax.set(xlabel=xlabel, ylabel=ylabel, title=title)
     _save(fig, path)
+
+
+def tuned_vs_untuned(table, path):
+    """Dumbbell chart comparing untuned vs nested-CV tuned ROC-AUC per model."""
+    df = table.sort_values("ayarli_auc").reset_index()
+    fig, ax = plt.subplots(figsize=(7.2, 0.34 * len(df) + 1.3))
+    for i, row in df.iterrows():
+        c = SET_COLORS[set_of(row["model"])]
+        u, t = row["ayarsiz_auc"], row["ayarli_auc"]
+        ax.plot([u, t], [i, i], color=c, lw=2.0, alpha=0.75)
+        ax.scatter([u], [i], s=42, color="white", edgecolors=c, linewidths=1.6, zorder=3)
+        ax.scatter([t], [i], s=52, color=c, edgecolors="white", linewidths=1.2, zorder=4)
+    ax.set_yticks(range(len(df)))
+    ax.set_yticklabels(df["model"], fontsize=7.5)
+    ax.axvline(0.5, color=TEXT2, lw=0.8)
+    ax.set_xlabel("ROC-AUC (dış katman ortalaması)")
+    ax.set_title("Hiperparametre araması etkisi: ayarsız (boş) vs ayarlı (dolu)")
+    handles = [
+        plt.Line2D([0], [0], marker="o", color="none", markerfacecolor="white",
+                   markeredgecolor=TEXT2, markeredgewidth=1.5, markersize=6, label="Ayarsız"),
+        plt.Line2D([0], [0], marker="o", color="none", markerfacecolor=TEXT2,
+                   markeredgecolor="white", markeredgewidth=1.0, markersize=6.5, label="Ayarlı (iç içe CV)"),
+    ]
+    ax.legend(handles=handles, loc="lower right", fontsize=7.5)
+    ax.grid(axis="y", visible=False)
+    _save(fig, path)

@@ -2,6 +2,8 @@
 
 ctx is a dict: X (DataFrame of tabular features), y (np.ndarray), seq (sequence dict).
 """
+import math
+
 import numpy as np
 import torch
 from torch import nn
@@ -10,10 +12,11 @@ from sklearn.ensemble import (HistGradientBoostingClassifier, HistGradientBoosti
                               RandomForestClassifier, RandomForestRegressor)
 from sklearn.impute import SimpleImputer
 from sklearn.linear_model import LogisticRegression, Ridge
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import (GridSearchCV, RandomizedSearchCV, StratifiedKFold,
+                                     train_test_split)
 from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.neural_network import MLPClassifier, MLPRegressor
-from sklearn.pipeline import make_pipeline
+from sklearn.pipeline import Pipeline, make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.svm import SVC, SVR
 
@@ -48,6 +51,89 @@ class SkModel:
     def fit(self, ctx, idx):
         self.pipe = make_pipeline(*_prep(), SKLEARN[self.algo](self.seed))
         self.pipe.fit(ctx["X"].iloc[idx][self.cols], ctx["y"][idx])
+        return self
+
+    def predict(self, ctx, idx):
+        return self.pipe.predict_proba(ctx["X"].iloc[idx][self.cols])[:, 1]
+
+
+SEARCH_SPACES = {
+    "LogReg": {
+        "clf__C": [0.01, 0.1, 0.3, 1.0, 3.0, 10.0],
+    },
+    "RandomForest": {
+        "clf__max_depth": [3, 5, None],
+        "clf__min_samples_leaf": [1, 3, 10],
+        "clf__max_features": ["sqrt", 0.5],
+    },
+    "GradBoost": {
+        "clf__learning_rate": [0.03, 0.1],
+        "clf__max_depth": [2, 3, 5],
+        "clf__max_iter": [100, 300],
+    },
+    "SVM": {
+        "clf__C": [0.3, 1.0, 3.0],
+        "clf__gamma": ["scale", 0.01, 0.1],
+    },
+}
+
+
+def _tuned_estimator(algo, seed):
+    if algo == "LogReg":
+        return LogisticRegression(max_iter=2000)
+    if algo == "RandomForest":
+        return RandomForestClassifier(n_estimators=500, n_jobs=1, random_state=seed)
+    if algo == "GradBoost":
+        return HistGradientBoostingClassifier(
+            l2_regularization=1.0, min_samples_leaf=15, random_state=seed)
+    if algo == "SVM":
+        return SVC(kernel="rbf", probability=True, random_state=seed)
+    raise ValueError(f"Unsupported tuned algorithm: {algo}")
+
+
+class TunedSkModel:
+    """Nested-CV classifier: inner stratified CV hyperparameter search strictly on idx."""
+
+    def __init__(self, algo, cols, seed=0, inner_splits=3, n_iter=None, n_jobs=-1,
+                 param_grid=None, on_fit=None):
+        if algo not in SEARCH_SPACES and param_grid is None:
+            raise ValueError(f"No search space defined for {algo}")
+        self.name = algo
+        self.algo = algo
+        self.cols = list(cols)
+        self.seed = seed
+        self.inner_splits = inner_splits
+        self.n_iter = n_iter
+        self.n_jobs = n_jobs
+        self.param_grid = dict(SEARCH_SPACES[algo] if param_grid is None else param_grid)
+        self.on_fit = on_fit
+
+    def fit(self, ctx, idx):
+        X_tr = ctx["X"].iloc[idx][self.cols]
+        y_tr = ctx["y"][idx]
+        pipe = Pipeline([
+            ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
+            ("scaler", StandardScaler()),
+            ("clf", _tuned_estimator(self.algo, self.seed)),
+        ])
+        inner_cv = StratifiedKFold(n_splits=self.inner_splits, shuffle=True,
+                                   random_state=self.seed)
+        grid_size = math.prod(len(v) for v in self.param_grid.values())
+        if self.n_iter is not None and self.n_iter < grid_size:
+            search = RandomizedSearchCV(
+                pipe, self.param_grid, n_iter=self.n_iter, scoring="roc_auc",
+                cv=inner_cv, n_jobs=self.n_jobs, random_state=self.seed, refit=True)
+        else:
+            search = GridSearchCV(
+                pipe, self.param_grid, scoring="roc_auc",
+                cv=inner_cv, n_jobs=self.n_jobs, refit=True)
+        search.fit(X_tr, y_tr)
+        self.search = search
+        self.pipe = search.best_estimator_
+        self.best_params_ = {k.removeprefix("clf__"): v for k, v in search.best_params_.items()}
+        self.best_score_ = float(search.best_score_)
+        if self.on_fit is not None:
+            self.on_fit(self, idx)
         return self
 
     def predict(self, ctx, idx):

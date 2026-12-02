@@ -67,3 +67,39 @@ Sonradan yapılan her değişiklik bu dosyanın sonuna tarihiyle eklenir.
 - **Ana ölçüt:** makro-F1 (tüm sınıflara eşit ağırlık). Ek: doğruluk, sınıf bazında F1, karışıklık matrisi.
 - **Hipotez H-C1:** 1D-CNN, en iyi özellik tabanlı modelden daha yüksek makro-F1 verir
   (zaman testinde McNemar testi p < 0.05).
+
+---
+
+## G4: Hiperparametre araması ile dayanıklılık (iç içe CV) — Ön kayıt (2 Aralık 2026)
+
+- **Soru:** Görev A'daki "model ayarları aranmadı" sınırı kaldırıldığında (iç içe çapraz doğrulama
+  ile hiperparametre araması yapıldığında), ana bulgu — draft sırasının en güçlü öngörücü olduğu ve
+  Combine/Takip bilgisinin draft sırasının ötesinde anlamlı katkı sağlamadığı — geçerliliğini korur mu?
+- **Birim:** oyuncu (510).
+- **Hedef:** Görev A ana hedefi (`y_starter`: `start_rate ≥ 0.5`).
+- **Girdiler:** Görev A ile aynı 4 tablo özellik seti (`Draft`, `Combine`, `Combine+Takip`,
+  `Combine+Takip+Draft`).
+- **Modeller:** `LogReg`, `RandomForest`, `GradBoost` (`HistGradientBoostingClassifier`), `SVM`
+  (RBF çekirdekli, olasılık kalibrasyonlu) ve referans taban olarak `Draft | Dummy`.
+  1D-CNN hesaplama maliyeti nedeniyle iç içe CV kapsamı dışındadır (gerekçe raporda belirtilir).
+- **Arama uzayları:**
+  - `LogReg`: `C ∈ {0.01, 0.1, 0.3, 1.0, 3.0, 10.0}`
+  - `RandomForest`: `max_depth ∈ {3, 5, None}`, `min_samples_leaf ∈ {1, 3, 10}`,
+    `max_features ∈ {"sqrt", 0.5}`
+  - `GradBoost`: `learning_rate ∈ {0.03, 0.1}`, `max_depth ∈ {2, 3, 5}`, `max_iter ∈ {100, 300}`
+  - `SVM`: `C ∈ {0.3, 1.0, 3.0}`, `gamma ∈ {"scale", 0.01, 0.1}`
+- **Doğrulama (iç içe CV):**
+  - **Dış döngü:** Görev A ile birebir aynı 5-katlı × 5 tekrar tabakalı çapraz doğrulama
+    (`cv_splits`, `seed=42`, tabaka = `y_starter × draft_year`).
+  - **İç döngü:** Yalnızca dış eğitim katmanı içinde 3-katlı tabakalı `GridSearchCV`
+    (`scoring="roc_auc"`). Tüm ön işleme adımları (`SimpleImputer`, `StandardScaler`) arama
+    borusunun (`Pipeline`) içinde öğrenilir; dış test katmanı hiçbir zaman ayar seçimine veya ön
+    işlemeye girmez.
+- **Ana ölçüt:** ROC-AUC (dış katman ortalaması). Ek: PR-AUC, Brier, log-loss ve ayarsız
+  (`SkModel`) sonuçlarla birebir yan yana karşılaştırma.
+- **Referans:** En yüksek dış katman ortalama AUC'sine sahip ayarlı `Draft` modeli.
+- **İstatistiksel testler:** Friedman testi (Dummy hariç tüm ayarlı modeller), referansa karşı
+  Nadeau-Bengio (2003) düzeltilmiş t-testi + Holm düzeltmesi ve OOF tahminlerinde eşli bootstrap
+  %95 güven aralığı.
+- **Hipotez H-G4:** Ayar araması sonrası da `Combine+Takip+Draft`, en iyi ayarlı `Draft` modelini
+  anlamlı biçimde geçmez (Holm p ≥ 0,05).
