@@ -67,3 +67,42 @@ Sonradan yapılan her değişiklik bu dosyanın sonuna tarihiyle eklenir.
 - **Ana ölçüt:** makro-F1 (tüm sınıflara eşit ağırlık). Ek: doğruluk, sınıf bazında F1, karışıklık matrisi.
 - **Hipotez H-C1:** 1D-CNN, en iyi özellik tabanlı modelden daha yüksek makro-F1 verir
   (zaman testinde McNemar testi p < 0.05).
+
+---
+
+## G5: C1 genişletme — dizi modelleri karşılaştırması ve hata analizi — Ön kayıt (4 Aralık 2026)
+
+- **Soru:** Rota tanımada (C1) 1D-CNN dışında farklı dizi derin öğrenme mimarileri (`GRU`, `LSTM`,
+  `TCN-ResNet`, `Transformer`) ve eğitim içi veri artırma (gürültü + ±%10 zaman ölçekleme)
+  makro-F1'i anlamlı biçimde artırır mı; rota sahada kaç saniyede tanınabilir ve hatalar hangi
+  durumlarda yoğunlaşır?
+- **Birim:** oyuncu-oyun (`gorev_c1.build_sequences` çıktısı, snap'ten itibaren 3,5 sn / 35 kare).
+- **DİĞER sınıfı kararı (ön kayıt):** C1'de 300'den az örneği olan nadir rotalar `DİĞER` altında
+  toplanmıştı (2025'te 74 örnek, F1 = 0,00). Bu genişletmede `DİĞER` sınıfı ana karşılaştırmadan
+  **çıkarılır** (yalnızca en az 300 örneği olan tanımlı rotalar kullanılır); çünkü heterojen bir
+  nadir sınıf makro-F1'i yapay olarak düşürmekte ve gerçek rota ayrımlarını maskelemektedir.
+- **Karşılaştırılacak modeller** (`RouteCNN` ile aynı eğitim döngüsü, `AdamW`, erken durdurma):
+  1. `1D-CNN` (C1 referans modeli),
+  2. `GRU` (2 katmanlı, 64 gizli birim, maskeli son geçerli zaman adımı),
+  3. `LSTM` (2 katmanlı, 64 gizli birim, maskeli son geçerli zaman adımı),
+  4. `TCN-ResNet` (genişletilmiş artık 1D evrişim blokları, `dilation ∈ {1, 2, 4}`),
+  5. `Transformer` (2 katmanlı, 4 başlıklı, sinüzoidal konum kodlamalı encoder),
+  6. `1D-CNN + Artırma` (yalnız eğitimde Gauss gürültüsü `σ = 0.03` + `±%10` zaman ölçekleme;
+     yanal aynalama **kesinlikle yapılmaz**, çünkü iç/dış yön anlamını bozar).
+- **Doğrulama:** (1) oyuncuya göre gruplu 5-katlı (`GroupKFold`, tüm modeller aynı bölmelerde);
+  (2) **2025 zaman testi** (2023–2024 eğitim → 2025 test). Kanal ölçeklemesi yalnız eğitim
+  verisinde öğrenilir.
+- **Ana ölçüt:** makro-F1. Ek: doğruluk, sınıf bazında F1.
+- **İstatistiksel testler:** gruplu CV'de `1D-CNN` referansına karşı Nadeau-Bengio düzeltilmiş
+  t-testi + Holm; 2025 zaman testinde en iyi model ile `1D-CNN` arasında **McNemar testi**.
+- **Hipotez H-G5a:** Alternatif dizi mimarilerinden (`GRU`, `LSTM`, `TCN-ResNet`, `Transformer`)
+  en az biri 2025 zaman testinde `1D-CNN`'den anlamlı biçimde daha yüksek makro-F1 verir
+  (McNemar p < 0,05).
+- **Hipotez H-G5b:** Yanal aynalama olmadan uygulanan veri artırma (gürültü + ±%10 zaman ölçekleme),
+  `1D-CNN`'in 2025 zaman testi makro-F1'ini artırır.
+- **Girdi uzunluğu analizi:** 1,0 sn (10 kare), 2,0 sn (20 kare) ve 3,5 sn (35 kare) pencereleriyle
+  `1D-CNN` 2025 zaman testi makro-F1'i.
+- **Hata analizi:** 2025 zaman testinde en iyi model için (a) en çok karışan 3 sınıf çiftinin yanlış
+  sınıflanan yol grafikleri, (b) `lined_up_position` (`WR` / `SLOT_WR` / `TE`) bazında F1,
+  (c) oyuncunun başlangıç `y`'sinin saha merkezine (`26,65 yd`) yakınlığına göre (`≤ 5 yd` vs
+  `> 5 yd`) genel F1 ve `IN`/`OUT` karışma oranı.
