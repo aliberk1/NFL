@@ -67,3 +67,42 @@ Sonradan yapılan her değişiklik bu dosyanın sonuna tarihiyle eklenir.
 - **Ana ölçüt:** makro-F1 (tüm sınıflara eşit ağırlık). Ek: doğruluk, sınıf bazında F1, karışıklık matrisi.
 - **Hipotez H-C1:** 1D-CNN, en iyi özellik tabanlı modelden daha yüksek makro-F1 verir
   (zaman testinde McNemar testi p < 0.05).
+
+---
+
+## G6: C2 — Pas korumada baskı yeme tahmini — Ön kayıt (4 Aralık 2026)
+
+- **Soru:** Pas korumadaki bir oyuncunun (çoğunlukla OL) `ball_snap` anından sonraki ilk
+  hareketlerinden o oyunda baskı yiyip yemeyeceği tahmin edilebilir mi; hareket verisi oyun
+  bağlamının ve pozisyonun ötesinde bilgi ekler mi?
+- **Birim:** oyuncu-oyun (`player_play.pressure_allowed` dolu olan pas koruma oyunları; ~60.803
+  oyun, 189 oyuncu, pozitif oran %8,2).
+- **Hedef (ana):** `pressure_allowed` (ikili: 0/1).
+- **Hedef (ek / duyarlılık):** `peak_pressure_probability_allowed` (sürekli baskı olasılığı,
+  oyun düzeyinde ikincil değerlendirme).
+- **Girdi penceresi ve hedef sızıntısı kuralı:** `ball_snap` anından itibaren ilk **1,2 saniye**
+  (12 kare, 10 Hz; 1,0–1,5 sn aralığından seçildi). Pencere, baskının gerçekleştiği andan
+  (`time_to_pressure_allowed`) **önce bitmelidir**; aksi hâlde model sonucu görür.
+  `time_to_pressure_allowed` dağılımı raporda açıkça gösterilir ve `time_to_pressure_allowed ≤
+  pencere` olan nadir oyunlar sızıntı önleme kuralı gereği dışlanır (kalan tüm pozitif oyunlarda
+  `pencere_sonu < baskı_anı` doğrulanır).
+- **Önemli sınır:** Maç takip verisinde yalnız bu 510 oyuncu vardır; karşıdaki savunmacı (pass
+  rusher) görünmez. Bu nedenle beklentiler baştan buna göre kurulur.
+- **Modeller** (tümü `fit(ctx, idx)` / `predict(ctx, idx)` ortak arayüzüyle, ön işleme yalnız
+  eğitimde):
+  1. `Taban (Ön oran)`: `DummyClassifier(strategy="prior")` (PR-AUC taban çizgisi = pozitif oran, ~%8,2).
+  2. `Bağlam | LogReg`: pozisyon + oyun bağlamı (`down`, `yards_to_go`, `offense_formation`).
+     **`dropback_duration` kesinlikle hariçtir** (oyun sonrasında belli olduğu için sızıntı yaratır).
+  3. `Hareket+Bağlam | GradBoost`: bağlam + ilk 1,2 sn el ile çıkarılmış hareket özellikleri.
+  4. `Ham dizi | 1D-CNN`: ilk 1,2 sn 6-kanallı ham hareket dizisi (`dx, dy, vx, vy, s, a`) ile 1D-CNN.
+- **Doğrulama:** (1) oyuncuya göre gruplu 5-katlı (`GroupKFold`, `groups=nfl_id`); (2) **zaman
+  testi:** 2023–2024 ile eğit, 2025'te test et.
+- **Ana ölçüt:** **PR-AUC** (Average Precision — nadir pozitif sınıf nedeniyle). Ek: ROC-AUC,
+  Brier skoru.
+- **Oyuncu düzeyi toplama:** Oyun tahminlerinden oyuncunun sezonluk ortalama tahmini baskı oranı
+  hesaplanır; aynı sezonun gerçek baskı oranıyla ve bir sonraki sezonun (`t → t+1`) gerçek baskı
+  oranıyla Spearman sıra korelasyonu raporlanır.
+- **Hipotez H-G6:** Hareket verisini kullanan modellerden (`GradBoost` veya `1D-CNN`) en az biri,
+  PR-AUC'de hem taban çizgisini (%8,2) hem de yalnız bağlam+pozisyon taban modelini (`Bağlam |
+  LogReg`) anlamlı biçimde geçer (gruplu CV'de düzeltilmiş t-testi Holm p < 0,05 ve 2025 zaman
+  testinde eşli bootstrap %95 GA > 0).
