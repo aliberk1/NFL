@@ -129,6 +129,55 @@ Bu belge, projeksiyon veya ekranda **[`SUNUM_HOCALARA.html`](file:///d:/NFL/SUNU
 
 ---
 
+## Ek Slaytlar: Tahmin Modelleri (Görev A, A2, B1, C1) ve Güncel Yol Haritası (G8)
+
+> **Tutarlılık notu:** Aşağıdaki ek slaytlardaki her sayı `nfl/FINAL_RAPOR.md` ve `nfl/ciktilar/*/RAPOR.md` dosyalarıyla birebir aynıdır (AUC 3 basamak, p-değerleri 2 anlamlı basamak). Her slaytta tek bir ana fikir yer alır.
+
+### Slayt 13: Görev A & Gelecek Tahmini — Draft Sırası En Güçlü Sinyal (Süre: ~1 dakika)
+
+**Ana Fikir:** Kalıcı starter tahmininde (`start_rate ≥ 0.5`, 103/510 pozitif) draft sırası tek başına **AUC = 0,916** (`%95 GA [0,881; 0,937]`) verir; Combine ve takip verisi tek başına bilgi taşısa da (**AUC = 0,745**) draft sırasına anlamlı ek katkı sağlamaz (`Combine+Takip+Draft | CNN-Hibrit` fark = −0,012, Holm `p = 0,39`).
+
+**Konuşma Metni:**
+> "Ölçüm analizinin ardından 510 oyuncunun tamamında kalıcı starter tahminini 24 modelle (5×5 tekrarlı CV) sınadık. `Draft | LogReg` **0,916** AUC ile en iyi sonucu verdi; sınıf dışarıda bırakma testinde de (`2023: 0,921 · 2024: 0,925 · 2025: 0,894`) ve 4 farklı hedef tanımında üstünlüğünü korudu. 2023 sınıfıyla eğitilen 3 sezonluk gelecek tahmin modelimiz (`AUC = 0,921`) 2024–2025 sınıflarındaki 350 oyuncu için olasılık üretti."
+
+---
+
+### Slayt 14: Görev A2 — Sezon Başına Snap Regresyonu (Süre: ~45 saniye)
+
+**Ana Fikir:** Hedef ikili sınıflandırmadan sürekli sezon başına snap sayısına çevrildiğinde de aynı sonuç korunur: `Draft | Ridge` **R² = 0,541** (MAE 156,7 snap, Spearman 0,753) ile en iyi modeldir; Combine/Takip eklemek R²'yi artırmaz (`RandomForest` **0,533**, Holm `p = 1,0` — **H-A2 desteklendi**).
+
+**Konuşma Metni:**
+> "Bulgumuzun ikili eşik seçimine bağlı olmadığını doğrulamak için Görev A2'de sezon başına toplam snap sayısını regresyonla tahmin ettik. `Draft | Ridge` **0,541** R² verirken, Combine ve takip özelliklerinin eklenmesi anlamlı bir artış sağlamadı (`0,533`, Holm `p = 1,0`). Ön kayıtlı H-A2 hipotezimiz desteklendi."
+
+---
+
+### Slayt 15: Görev B1 — Çaylak Sezonundan Sonraki Sezona Geçiş (Süre: ~45 saniye)
+
+**Ana Fikir:** Çaylak sezonu maç verisi `Draft` modeline pozitif yönlü küçük bir artış ekler (**0,883 → 0,911**, +0,028 AUC; zaman testi **0,899 → 0,909**), ancak önceden belirlenen ölçüte göre istatistiksel olarak anlamlı değildir (`p = 0,076`, Holm `p = 1,0` — **H-B1 desteklenmedi**).
+
+**Konuşma Metni:**
+> "B1 görevinde 2023 ve 2024 sınıflarındaki 337 oyuncuda çaylak sezonunun sonraki sezonu ne kadar öngördüğünü test ettik. `Draft+Çaylak | LogReg` AUC'yi **0,883**'ten **0,911**'e çıkardı. Yön pozitiftir ama düzeltilmiş t-testinde (`p = 0,076`, Holm `p = 1,0`) anlamlılık eşiğini geçmedi. Burada akademik ayrımı koruyoruz: bu sonuç 'çaylak verisinin etkisi yok' değil, bu örneklemde anlamlı fark kanıtlanamadı demektir."
+
+---
+
+### Slayt 16: Görev C1 — Oyun Düzeyinde 1D-CNN ile Rota Tanıma (Süre: ~1 dakika)
+
+**Ana Fikir:** Veri hacmi 510 oyuncudan **52.930 oyuncu-oyuna** çıktığında derin öğrenme açık ara öne geçer: **1D-CNN** gruplu 5-katlı CV'de **0,735** makro-F1 (doğruluk 0,822), 2025 zaman testinde **0,728** makro-F1 ile en iyi klasik model MLP'yi (**0,697**, McNemar `p = 1,1×10⁻⁷⁰` — **H-C1 desteklendi**) anlamlı biçimde geçer.
+
+**Konuşma Metni:**
+> "Derin öğrenme neden Görev A'da zayıf (`0,564`) kalırken C1'de kazandı? Cevap veri ölçeği: 52.930 pas rotasında ham 3,5 saniyelik hareket dizisini işleyen 1D-CNN, el ile çıkarılmış özelliklerle çalışan MLP'yi 2025 zaman testinde **0,728'e karşı 0,697** makro-F1 ile geçti (McNemar `p = 1,1×10⁻⁷⁰`)."
+
+---
+
+### Slayt 17: Güncel Yol Haritası ve Mühendislik Çıktıları (G1–G8) (Süre: ~45 saniye)
+
+**Ana Fikir:** Tüm araştırma hattı uçtan uca test edilmiş, tek komutla yeniden üretilebilir, Streamlit **Tahmin** sekmesine SHA-256 doğrulamalı bağlanmış ve G4–G7 ileri deney modülleriyle tamamlanmıştır.
+
+**Konuşma Metni:**
+> "Yol haritamızdaki tüm yazılım ve araştırma adımlarını tamamladık: G1 otomatik sentetik test paketi ve CI, G2 tek komutla (`python -m nfl.hepsi`) tüm hattı çalıştırma, G3 Streamlit uygulamasına SHA-256 doğrulamalı **Tahmin** sekmesi, G4 iç içe CV hiperparametre dayanıklılığı, G5 dizi modelleri (GRU/LSTM/TCN/Transformer) ve hata analizi, G6 erken pencerede pas koruma baskı tahmini (C2) ve G7 pozisyon bazında / ikinci sezon B1 genişletmesi. Tüm sayılar `nfl/FINAL_RAPOR.md` içinde kaynaklarına izlenebilir durumdadır."
+
+---
+
 ## Hocaların Sorabileceği Zor Sorular ve Hazır Cevap Anahtarı
 
 1. **Soru:** *"Neden derin öğrenme (LSTM / Transformer) veya XGBoost/LightGBM kullanmadınız da Lojistik Regresyon ve Ridge Regresyonu kullandınız?"*
