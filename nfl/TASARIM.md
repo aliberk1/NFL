@@ -67,3 +67,32 @@ Sonradan yapılan her değişiklik bu dosyanın sonuna tarihiyle eklenir.
 - **Ana ölçüt:** makro-F1 (tüm sınıflara eşit ağırlık). Ek: doğruluk, sınıf bazında F1, karışıklık matrisi.
 - **Hipotez H-C1:** 1D-CNN, en iyi özellik tabanlı modelden daha yüksek makro-F1 verir
   (zaman testinde McNemar testi p < 0.05).
+
+---
+
+## G7: B1 genişletme — pozisyon bazında ve ikinci sezon analizi — Ön kayıt (15 Aralık 2026)
+
+- **Soru:** B1'de çaylak sezonunun tüm oyuncular üzerindeki katkısı küçük ve istatistiksel olarak
+  anlamsız çıkmıştı (+0,028 AUC, p = 0,076). Bu katkı (a) belirli pozisyon gruplarında ve
+  pozisyona özgü çaylak özellikleriyle, veya (b) ikinci sezondan üçüncü sezona geçişte
+  (`2024 → 2025`, 2023 draft sınıfı) daha belirgin hâle geliyor mu?
+- **Birim:**
+  - Pozisyon bazında analiz: 2023 ve 2024 draft sınıfları (`OL`, `DB`, `WR`, `DL`; en az ~15
+    pozitif örneğe sahip pozisyon grupları ayrı değerlendirilir).
+  - İkinci sezon analizi: 2023 draft sınıfı (`2024 → 2025`), aynı sınıfın çaylak (`2023 → 2024`)
+    sonucuyla karşılaştırılır.
+- **Hedef:** B1 ile aynı — hedef normal sezonda `player_play` snap sayısının kendi draft sınıfı
+  ve pozisyon grubu içinde ilk %25'te olması (ve > 0).
+- **Pozisyona özgü ek çaylak özellikleri (`sezon.py` genişletmesi; mevcut B1 sütunları değişmez):**
+  - `OL`: baskı yeme oranı (`pressure_rate`) ve `peak_pressure_probability_allowed` ortalaması (`peak_pressure_prob_mean`).
+  - `WR` / `TE`: `separation_at_pass_forward` ortalaması (`separation_mean`) ve rota başına hedeflenme (`targets_per_route`).
+  - `DL`: `player_get_off` ortalaması (`get_off_mean`) ve `time_to_pressure` ortalaması (`time_to_pressure_mean`).
+- **Doğrulama ve metrikler:** Tekrarlı tabakalı 5-katlı × 5 tekrar CV; ana ölçüt ROC-AUC.
+  Küçük pozisyon örneklemleri nedeniyle her pozisyon grubu için eşli bootstrap %95 güven aralığı
+  raporlanır; çoklu karşılaştırma düzeltmesi pozisyonlar arasında Holm yöntemiyle yapılır.
+- **Hipotez H-G7a (Pozisyon):** Pozisyon bazında ve pozisyona özgü özelliklerle `Draft+Çaylak`
+  modeli, en az bir pozisyon grubunda (`OL`, `DB`, `WR`, `DL`) `Draft` modelini anlamlı biçimde
+  geçer (pozisyonlar arası Holm p < 0,05).
+- **Hipotez H-G7b (İkinci sezon):** 2023 sınıfında ikinci sezon verisiyle üçüncü sezonu tahmin
+  etmek (`2024 → 2025`), çaylak verisiyle ikinci sezonu tahmin etmeye (`2023 → 2024`) kıyasla
+  `Draft` üzerine daha büyük AUC artışı sağlar (bilgi zamanla artar).

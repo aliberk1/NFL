@@ -14,9 +14,13 @@ def _bool(s):
 
 def play_season_stats():
     """One row per (nfl_id, season) from regular-season player_play rows."""
-    cols = ["game_id", "play_id", "nfl_id", "team_abbr", "possession_team", "target",
-            "rec_yards", "rush_yards", "route_ran", "pressure_allowed", "sack", "tackle"]
-    pp = read("player_play.csv", usecols=cols, low_memory=False)
+    base_cols = ["game_id", "play_id", "nfl_id", "team_abbr", "possession_team", "target",
+                 "rec_yards", "rush_yards", "route_ran", "pressure_allowed", "sack", "tackle"]
+    opt_cols = ["peak_pressure_probability_allowed", "separation_at_pass_forward",
+                "player_get_off", "time_to_pressure"]
+    available = set(read("player_play.csv", nrows=1).columns)
+    usecols = base_cols + [c for c in opt_cols if c in available]
+    pp = read("player_play.csv", usecols=usecols, low_memory=False)
     g = read("games.csv")[["game_id", "season", "season_type"]]
     pp = pp.merge(g, on="game_id")
     pp = pp[pp["season_type"] == "REG"].copy()
@@ -26,13 +30,19 @@ def play_season_stats():
     pp["route_b"] = pp["route_ran"].notna().astype(float)
     for c in ["rec_yards", "rush_yards", "sack", "tackle"]:
         pp[c] = pd.to_numeric(pp[c], errors="coerce")
+    for c in opt_cols:
+        pp[c] = pd.to_numeric(pp[c], errors="coerce") if c in pp.columns else np.nan
     grp = pp.groupby(["nfl_id", "season"])
     out = grp.agg(snaps=("play_id", "size"), games=("game_id", "nunique"),
                   off_share=("off", "mean"), targets=("target_b", "sum"),
                   routes=("route_b", "sum"), rec_yards=("rec_yards", "sum"),
                   rush_yards=("rush_yards", "sum"), sacks=("sack", "sum"),
                   tackles=("tackle", "sum"), pressure_plays=("pressure_b", "count"),
-                  pressures=("pressure_b", "sum")).reset_index()
+                  pressures=("pressure_b", "sum"),
+                  peak_pressure_prob_mean=("peak_pressure_probability_allowed", "mean"),
+                  separation_mean=("separation_at_pass_forward", "mean"),
+                  get_off_mean=("player_get_off", "mean"),
+                  time_to_pressure_mean=("time_to_pressure", "mean")).reset_index()
     out["snaps_per_game"] = out["snaps"] / out["games"]
     out["pressure_rate"] = out["pressures"] / out["pressure_plays"].replace(0, np.nan)
     out["targets_per_route"] = out["targets"] / out["routes"].replace(0, np.nan)
@@ -67,6 +77,9 @@ def tracking_season_stats():
 ROOKIE_COLS = ["snaps", "games", "snaps_per_game", "off_share", "targets", "routes", "rec_yards",
                "rush_yards", "sacks", "tackles", "pressure_rate", "targets_per_route",
                "trk_plays", "trk_peak_s", "trk_peak_a", "trk_top_s"]
+
+POS_ROOKIE_EXTRA = ["peak_pressure_prob_mean", "separation_mean", "get_off_mean",
+                    "time_to_pressure_mean"]
 
 
 def season_table():
