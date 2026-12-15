@@ -1,0 +1,23 @@
+{
+  "verification": {
+    "status": "passed"
+  },
+  "files": [
+    {
+      "path": "nfl/ciktilar/gelisim/gelisim_modeli.json",
+      "sha256": "e43937ca59abe88b7bef812ef2c7bdf9fe547b012ef4fc0a4804e1ebfa64bd7a"
+    },
+    {
+      "path": "nfl/ciktilar/gelisim/oyuncu_sezon_metrikleri.csv",
+      "sha256": "4c1fe9648600667d4dbbcdfd30592829e895d93456aeada68f8d9c098fe7e2a0"
+    },
+    {
+      "path": "nfl/ciktilar/gelisim/oyuncu_combine_takip.csv",
+      "sha256": "c6e33c19c1d5fa9e91eb9af9e475730c583f125f330e1ac78f31eb68a880ea47"
+    },
+    {
+      "path": "nfl/ciktilar/gelisim/oyuncu_gelisim_ozeti.csv",
+      "sha256": "1c83738da848d96da7ba29fdeca00093a290a666a87403b9f356ce171d34a7ba"
+    }
+  ]
+}

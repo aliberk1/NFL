@@ -79,6 +79,18 @@ def forecast(player_id: int):
         raise HTTPException(503, "Tahmin çıktıları şu anda doğrulanamıyor veya bulunmuyor.") from exc
 
 
+@app.get("/players/{player_id}/development")
+def development(player_id: int):
+    try:
+        payload = analytics.player_development(player_id)
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("development_api_unavailable", extra={"event": "development_api_unavailable", "error_type": type(exc).__name__})
+        raise HTTPException(503, "Gelişim verileri şu anda doğrulanamıyor veya bulunmuyor.") from exc
+    if payload.get("data", {}).get("status") == "player_not_found":
+        raise HTTPException(404, "Oyuncu bulunamadı.")
+    return payload
+
+
 @app.post("/chat")
 def chat(request: ChatRequest, http: Request):
     try:

@@ -3,13 +3,14 @@ import hashlib
 import io
 import json
 import logging
+import sys
 from copy import deepcopy
 from functools import lru_cache
 from typing import Any
 
 import duckdb
 
-from app import similarity
+from app import development, similarity
 from app.config import DB, ROOT
 
 logger = logging.getLogger("nfl")
@@ -637,6 +638,10 @@ def player_forecast(nfl_id: int, snapshot: dict[str, Any] | None = None) -> dict
     payload["model_version"] = next(iter(used_digests.values()))[:12] if used_digests else None
     payload["interpretation_rules"] = FORECAST_NOTES
     return payload
+
+
+def player_development(nfl_id: int, adjustments: dict[str, float] | None = None) -> dict[str, Any]:
+    return development.compute_player_development(sys.modules[__name__], int(nfl_id), adjustments=adjustments)
 
 
 def _read_verified_research_artifact(package: str, relative_path: str) -> tuple[bytes, str]:

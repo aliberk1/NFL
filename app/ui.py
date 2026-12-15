@@ -1,18 +1,22 @@
-import sys
+import io
 import logging
+import sys
 import uuid
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import streamlit as st
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
 import pandas as pd
+import streamlit as st
 import streamlit.components.v1 as components
 
 from app import analytics
-from app.assistant import answer, provider_configured
+from app.assistant import answer, configured_providers, provider_configured
 from app.config import DB
-from app.limits import LimitExceeded
+from app.limits import LimitExceeded, provider_status_summary
 from app.observability import configure_logging
 from app.player_view import (
     CAREER_FIELDS, COMBINE_FIELDS, PLAYER_FIELDS, ROLE_METRICS,
@@ -565,6 +569,260 @@ def show_forecast():
     show_player_forecast(payload)
 
 
+def _render_percentile_chart(dimensions: list[dict]) -> bytes | None:
+    measured = [d for d in dimensions if d.get("position_percentile") is not None]
+    if not measured:
+        return None
+    measured = sorted(measured, key=lambda d: d["position_percentile"])
+    labels = [d["label"] for d in measured]
+    vals = [d["position_percentile"] for d in measured]
+    colors = ["#d9534f" if d["status"] == "Gelişime Açık" else ("#00b894" if d["status"] == "Güçlü" else "#257de0")
+              for d in measured]
+    fig, ax = plt.subplots(figsize=(6.8, max(2.8, 0.36 * len(measured) + 1.0)))
+    ax.barh(labels, vals, color=colors, height=0.6)
+    ax.axvline(50.0, color="#666666", linestyle="--", lw=1.0, label="Pozisyon medyanı (%50)")
+    for i, v in enumerate(vals):
+        ax.text(min(99.0, v + 1.5), i, f"%{v:.0f}", va="center", fontsize=8)
+    ax.set_xlim(0, 108)
+    ax.set_xlabel("Pozisyon grubu içi yüzdelik (yüksek = daha iyi)")
+    ax.set_title("Pozisyona Göre Güçlü & Gelişime Açık Özellik Profili")
+    ax.legend(loc="lower right", fontsize=8)
+    ax.grid(axis="x", linestyle="-", color="#e6e6e6", lw=0.6)
+    ax.set_axisbelow(True)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return buf.getvalue()
+
+
+def _render_progression_chart(prog: list[dict]) -> bytes | None:
+    if len(prog) < 2:
+        return None
+    df = pd.DataFrame(prog)
+    fig, ax = plt.subplots(figsize=(5.6, 2.8))
+    ax.plot(df["season"], df["snaps_per_game"], color="#257de0", marker="o", lw=2.2, ms=6)
+    for _, row in df.iterrows():
+        ax.text(row["season"], row["snaps_per_game"] + 0.8, f"{row['snaps_per_game']:.1f}",
+                ha="center", fontsize=8)
+    ax.set_xticks(df["season"].tolist())
+    ax.set_xlabel("Normal Sezon")
+    ax.set_ylabel("Maç Başına Snap")
+    ax.set_title("Sezonlar Arası Rol / Süre Gelişimi")
+    ax.grid(True, linestyle="-", color="#e6e6e6", lw=0.6)
+    ax.spines["top"].set_visible(False)
+    ax.spines["right"].set_visible(False)
+    fig.tight_layout()
+    buf = io.BytesIO()
+    fig.savefig(buf, format="png", dpi=140, bbox_inches="tight")
+    plt.close(fig)
+    return buf.getvalue()
+
+
+def show_development():
+    if analytics.is_demo():
+        st.info(
+            "Kurgusal demo verisinde oyuncu gelişim takibi ve antrenman reçetesi gösterilmez. "
+            "Gerçek NFL verisi yüklendiğinde bu sekme otomatik açılır."
+        )
+        return
+    st.subheader("Oyuncu Gelişim Takibi, Eksik Analizi & Antrenman Reçetesi")
+    st.caption(
+        "Her oyuncunun pozisyon grubundaki kalıcı ilk 11 medyanına göre güçlü/zayıf yönlerini, "
+        "beklenen kırılma dönemini ve kişiselleştirilmiş antrenman drillerini inceler."
+    )
+    try:
+        filter_data = analytics.player_filter_options()["data"]
+        pos_opts = ["Tümü"] + [r["nfl_position"] for r in filter_data.get("positions", []) if r.get("nfl_position")]
+        year_opts = ["Tümü"] + [r["draft_year"] for r in filter_data.get("draft_years", []) if r.get("draft_year")]
+    except Exception:
+        pos_opts = ["Tümü"]
+        year_opts = ["Tümü"]
+
+    c1, c2, c3 = st.columns([2, 1, 1])
+    with c1:
+        dev_search = st.text_input(
+            "Gelişim analizi için oyuncu ara",
+            placeholder="Örn. Will Campbell, Will Anderson, Malik Nabers...",
+            key="dev_search",
+        )
+    with c2:
+        dev_pos = st.selectbox(
+            "Pozisyon", pos_opts,
+            format_func=lambda v: "Tümü" if v == "Tümü" else position_label(v),
+            key="dev_pos",
+        )
+    with c3:
+        dev_year = st.selectbox("Draft yılı", year_opts, key="dev_year")
+
+    try:
+        matches = analytics.player_directory(
+            search=dev_search,
+            position=None if dev_pos == "Tümü" else dev_pos,
+            draft_year=None if dev_year == "Tümü" else int(dev_year),
+            limit=100,
+            offset=0,
+            paginated=True,
+        )["data"]["rows"]
+    except Exception as exc:
+        logger.warning("dev_directory_failed", extra={"event": "dev_directory_failed", "error_type": type(exc).__name__})
+        st.info("Oyuncu listesi şu anda yüklenemedi.")
+        return
+
+    if not matches:
+        st.info("Bu arama ve filtre için oyuncu bulunamadı.")
+        return
+
+    options = {
+        f"{r['display_name']} · {r['nfl_position'] or '—'} · {r['draft_year'] or '—'} · #{r['nfl_id']}": r["nfl_id"]
+        for r in matches
+    }
+    selected_label = st.selectbox("Oyuncu seç", list(options), key="dev_selected_player")
+    nfl_id = options[selected_label]
+
+    try:
+        base_payload = analytics.player_development(nfl_id)
+    except (FileNotFoundError, ValueError) as exc:
+        logger.warning("dev_load_failed", extra={"event": "dev_load_failed", "error_type": type(exc).__name__})
+        st.error("Gelişim dosyaları doğrulanamadı veya okunamadı.")
+        return
+    except Exception as exc:
+        logger.warning("dev_unexpected_failed", extra={"event": "dev_unexpected_failed", "error_type": type(exc).__name__})
+        st.info("Bu oyuncu için gelişim verisi hesaplanamadı.")
+        return
+
+    data = base_payload["data"]
+    if data.get("status") != "ok":
+        st.info("Seçili oyuncu için gelişim verisi bulunamadı.")
+        return
+
+    p = data["player"]
+    r = data["readiness"]
+    tl = data["development_timeline"]
+    st.markdown(f"### {p['display_name']} ({p['position_label']} · {p['draft_year'] or '—'} Sınıfı)")
+    kpi = st.columns(4)
+    kpi[0].metric("Hazırlık Skoru", _fmt_decimal(r["current_score"], 1))
+    kpi[1].metric("Starter Medyan Hedefi", _fmt_decimal(r["starter_target_score"], 1))
+    kpi[2].metric("Gelişim Evresi", tl["stage"])
+    kpi[3].metric(
+        "İlk 11 Başlama Oranı",
+        _fmt_pct(p["start_rate"]) if p["start_rate"] is not None else "Bilgi yok",
+    )
+
+    st.info(f"**Ne zaman gelişir?** {tl['when_develops']}")
+    st.caption(f"Sezonlar arası eğilim: {tl['yoy_summary']}")
+
+    st.divider()
+    col_str, col_weak = st.columns(2)
+    with col_str:
+        st.markdown("#### Güçlü Yönler (Pozisyon Üst Grubu)")
+        if data["strengths"]:
+            for item in data["strengths"]:
+                st.markdown(
+                    f"- **{item['label']}**: `{item['display_value']}` "
+                    f"(Pozisyon içinde **%{item['position_percentile']:.0f}.** yüzdelik · "
+                    f"Starter medyanı: `{item['display_starter_median']}`)"
+                )
+        else:
+            st.caption("Belirgin üst yüzdelikte ölçülen özellik yok veya veri sınırlı.")
+    with col_weak:
+        st.markdown("#### Gelişime Açık / Eksik Özellikler")
+        if data["weaknesses"]:
+            for item in data["weaknesses"]:
+                st.markdown(
+                    f"- **{item['label']}**: `{item['display_value']}` "
+                    f"(Pozisyon içinde **%{item['position_percentile']:.0f}.** yüzdelik · "
+                    f"Hedef starter medyanı: `{item['display_starter_median']}`)"
+                )
+        else:
+            st.caption("Seçili metriklerde belirgin eksik alan saptanmadı.")
+
+    pct_png = _render_percentile_chart(data["dimensions"])
+    if pct_png:
+        st.image(pct_png)
+
+    if data["season_progression"]:
+        st.divider()
+        st.markdown("#### Sezonluk Gelişim Takibi (Normal Sezon)")
+        prog_df = pd.DataFrame(data["season_progression"]).rename(columns={
+            "season": "Sezon", "games": "Maç", "snaps": "Snap", "snaps_per_game": "Maç/Snap",
+        })
+        st.dataframe(prog_df, hide_index=True, width="stretch")
+        prog_png = _render_progression_chart(data["season_progression"])
+        if prog_png:
+            st.image(prog_png)
+
+    st.divider()
+    st.markdown("#### Kişiselleştirilmiş Antrenman & Saha Drili Reçetesi")
+    if data["training_plan"]:
+        for idx, card in enumerate(data["training_plan"], start=1):
+            gain_txt = f"+{card['estimated_gain_pp']:.1f} puan etki" if card["estimated_gain_pp"] > 0 else "Dengeleyici gelişim"
+            with st.expander(
+                f"{idx}. {card['focus_area']} ({card['metric_label']}: {card['current_display']} → {card['target_display']} · {gain_txt})",
+                expanded=(idx == 1),
+            ):
+                st.caption(card["why_it_matters"])
+                for drill in card["drills"]:
+                    st.markdown(f"- {drill}")
+    else:
+        st.success("Oyuncunun ölçülen tüm temel özellikleri pozisyon starter medyanının üzerinde.")
+
+    st.divider()
+    st.markdown("#### Etkileşimli 'What-If' Gelişim Simülatörü")
+    st.caption(
+        "Aşağıdaki kaydırıcılarla oyuncunun zayıf özelliklerini geliştirip hazırlık skorunun "
+        "nasıl değişeceğini simüle edin."
+    )
+    sim_candidates = [d for d in data["dimensions"] if d["value"] is not None][:6]
+    adjustments = {}
+    if sim_candidates:
+        preset = st.checkbox(
+            "Tüm zayıf özellikleri starter medyanına çek",
+            value=False,
+            key=f"dev_preset_{nfl_id}",
+        )
+        s_cols = st.columns(2)
+        for idx, d in enumerate(sim_candidates):
+            cur = float(d["value"])
+            st_med = float(d["starter_median"]) if d["starter_median"] is not None else cur
+            span = max(abs(cur) * 0.5, abs(st_med - cur) * 1.5, 0.2 if abs(cur) < 5 else 5.0)
+            lo = round(min(cur, st_med) - span, 3)
+            hi = round(max(cur, st_med) + span, 3)
+            if not d["higher_is_better"] and lo < 0 and cur >= 0:
+                lo = 0.0
+            default_val = st_med if (preset and d["status"] == "Gelişime Açık") else cur
+            default_val = min(hi, max(lo, default_val))
+            with s_cols[idx % 2]:
+                chosen = st.slider(
+                    f"{d['label']} ({d['unit'] or 'değer'})",
+                    min_value=float(lo),
+                    max_value=float(hi),
+                    value=float(default_val),
+                    step=max(0.005, round((hi - lo) / 40.0, 4)),
+                    key=f"dev_slider_{nfl_id}_{d['key']}_{int(preset)}",
+                )
+            if abs(chosen - cur) > 1e-6:
+                adjustments[d["key"]] = chosen
+
+        sim_payload = analytics.player_development(nfl_id, adjustments=adjustments)["data"] if adjustments else data
+        wi = sim_payload["what_if"]
+        sc_cols = st.columns(3)
+        sc_cols[0].metric("Mevcut Hazırlık Skoru", _fmt_decimal(wi["baseline_score"], 1))
+        sc_cols[1].metric(
+            "Simüle Edilen Skor",
+            _fmt_decimal(wi["custom_simulated_score"], 1),
+            delta=f"{wi['custom_gain_pp']:+.1f} puan",
+        )
+        sc_cols[2].metric(
+            "Tüm Eksikler Giderilirse",
+            _fmt_decimal(wi["all_weaknesses_to_starter_score"], 1),
+            delta=f"{wi['all_weaknesses_gain_pp']:+.1f} puan",
+        )
+    st.caption(f"Bilimsel uyarı: {data['disclaimer']}")
+
+
 st.set_page_config(page_title="NFL Veri Asistanı", page_icon="🏈", layout="wide")
 st.title("🏈 NFL Veri Asistanı")
 if analytics.is_demo():
@@ -581,8 +839,8 @@ if not DB.exists():
         show_forecast()
     st.stop()
 
-players, forecast, research, chat, coverage = st.tabs(
-    ["Oyuncu analizi", "Tahmin", "Ara\u015ft\u0131rma", "Sohbet", "Veri kapsam\u0131"]
+players, development, forecast, research, chat, coverage = st.tabs(
+    ["Oyuncu analizi", "Gelişim & Antrenman", "Tahmin", "Araştırma", "Sohbet", "Veri kapsamı"]
 )
 with research:
     show_research()
@@ -696,29 +954,263 @@ with players:
         st.info("Karşılaştırmaya başlamak için arama sonucundan bir oyuncu ekle.")
 with forecast:
     show_forecast()
+with development:
+    show_development()
+def _load_all_players(search="", position=None, draft_year=None):
+    rows = []
+    offset = 0
+    total = 0
+    while True:
+        page = analytics.player_directory(
+            search=search,
+            position=position,
+            draft_year=draft_year,
+            limit=250,
+            offset=offset,
+            paginated=True,
+        )["data"]
+        batch = page["rows"]
+        total = page["total"]
+        rows.extend(batch)
+        if not batch or len(rows) >= total:
+            break
+        offset += len(batch)
+    return rows, total
+
+
+def _filter_roster_rows(rows, search_text):
+    term = search_text.strip().casefold()
+    if not term:
+        return rows
+    return [
+        p for p in rows
+        if term in (
+            f"{p.get('display_name', '')} {p.get('nfl_position', '')} "
+            f"{p.get('teams', '')} {p.get('draft_year', '')}"
+        ).casefold()
+    ]
+
+
+def _player_option_label(player):
+    return f"{player['display_name']} · {player['nfl_position']} · {player['teams']} · {player['draft_year']}"
+
+
+def _render_chat_player_picker(side_key, title, placeholder, all_rows, by_label):
+    st.markdown(f"**{title}**")
+    search_val = st.text_input(
+        f"{title} ara",
+        placeholder=placeholder,
+        key=f"chat_search_{side_key}",
+        label_visibility="collapsed",
+    )
+    filtered = _filter_roster_rows(all_rows, search_val)
+    filtered_labels = [_player_option_label(p) for p in filtered]
+
+    select_key = f"chat_select_{side_key}"
+    pending_key = f"chat_pending_select_{side_key}"
+    if pending_key in st.session_state:
+        st.session_state[select_key] = st.session_state.pop(pending_key)
+
+    current_val = st.session_state.get(select_key)
+    empty_label = "— Oyuncu seçin —"
+    options = [empty_label]
+    if current_val and current_val in by_label and current_val not in filtered_labels:
+        options.append(current_val)
+    options.extend(filtered_labels)
+    if current_val not in options:
+        st.session_state[select_key] = empty_label
+
+    chosen_label = st.selectbox(
+        f"{title} seçimi",
+        options=options,
+        key=select_key,
+        label_visibility="collapsed",
+    )
+
+    st.caption(f"Liste: {len(filtered)} / {len(all_rows)} oyuncu (satıra tıklayarak da seçebilirsiniz)")
+    if filtered:
+        df = pd.DataFrame(filtered)[["display_name", "nfl_position", "teams", "draft_year"]].rename(columns={
+            "display_name": "Oyuncu",
+            "nfl_position": "Poz.",
+            "teams": "Takım",
+            "draft_year": "Draft",
+        })
+        event = st.dataframe(
+            df,
+            hide_index=True,
+            width="stretch",
+            height=240,
+            on_select="rerun",
+            selection_mode="single-row",
+            key=f"chat_table_{side_key}",
+        )
+        selected_rows = []
+        if event is not None and getattr(event, "selection", None) is not None:
+            selected_rows = list(getattr(event.selection, "rows", []) or [])
+        last_clicked_key = f"chat_table_last_{side_key}"
+        if selected_rows:
+            row_idx = selected_rows[0]
+            if 0 <= row_idx < len(filtered):
+                clicked_label = _player_option_label(filtered[row_idx])
+                if st.session_state.get(last_clicked_key) != clicked_label:
+                    st.session_state[last_clicked_key] = clicked_label
+                    if chosen_label != clicked_label:
+                        st.session_state[pending_key] = clicked_label
+                        st.rerun()
+        else:
+            st.session_state[last_clicked_key] = None
+    else:
+        st.info("Aramaya uyan oyuncu bulunamadı.")
+
+    return by_label.get(chosen_label)
+
+
 with chat:
-    st.caption("Sohbet, yapılandırılmış bir LLM bağlantısı gerektirir. Oyuncu analizi ve veri kapsamı anahtarsız kullanılabilir.")
+    st.caption("Sohbet, yapılandırılmış bir LLM bağlantısı gerektirir. Aşağıdaki karşılaştırma panelinden tüm veri setindeki oyuncuları arayıp karşılıklı seçebilirsiniz.")
     if not provider_configured():
         st.info("Bu ortamda sohbet sağlayıcısı yapılandırılmamış; diğer sekmeler kullanılabilir.")
-    if st.button("Konuşmayı temizle"):
-        st.session_state.messages = []
+    else:
+        with st.expander("LLM sağlayıcı ve kota durumu (otomatik geçiş)", expanded=False):
+            for status_row in provider_status_summary(configured_providers()):
+                badge = "Hazır" if status_row["available"] else f"Beklemede ({status_row['status']})"
+                st.markdown(
+                    f"- **{status_row['label']}** (`{status_row['model']}`): **{badge}** · "
+                    f"Dakika: `{status_row['rpm_used']}/{status_row['rpm_limit']}` · "
+                    f"Günlük token: `{status_row['tokens_used']:,}/{status_row['daily_token_limit']:,}`"
+                )
+
+    all_roster_rows, all_roster_total = _load_all_players()
+    roster_by_label = {_player_option_label(p): p for p in all_roster_rows}
+
+    with st.container(border=True):
+        st.subheader(f"Oyuncu Karşılaştırma Paneli ({all_roster_total} oyuncu)")
+        st.caption("Sol ve sağ taraftan isim, pozisyon veya takım arayarak iki oyuncu seçin; tabloda satıra tıklayarak da seçim yapabilirsiniz.")
+        side_a_col, side_b_col = st.columns(2, gap="large")
+        with side_a_col:
+            player_a = _render_chat_player_picker(
+                "a",
+                "1. Oyuncu (Oyuncu A)",
+                "1. oyuncuyu ara (ör. C.J. Stroud, QB, HOU)",
+                all_roster_rows,
+                roster_by_label,
+            )
+        with side_b_col:
+            player_b = _render_chat_player_picker(
+                "b",
+                "2. Oyuncu (Karşı Taraf · Oyuncu B)",
+                "2. oyuncuyu ara (ör. Bryce Young, QB, CAR)",
+                all_roster_rows,
+                roster_by_label,
+            )
+
+        st.divider()
+        chat_seasons = sorted({r["season"] for r in analytics.dataset_summary()["data"]["seasons"]}, reverse=True)
+        ctrl_col1, ctrl_col2, ctrl_col3, ctrl_col4 = st.columns([1.2, 1.2, 1.8, 1.5])
+        with ctrl_col1:
+            chat_season_choice = st.selectbox(
+                "Sezon",
+                ["Tüm sezonlar"] + chat_seasons,
+                key="chat_prompt_season",
+            )
+        with ctrl_col2:
+            chat_stype_choice = st.selectbox(
+                "Maç türü",
+                list(SEASON_TYPES),
+                format_func=SEASON_TYPES.get,
+                key="chat_prompt_season_type",
+            )
+        season_phrase = (
+            f"{chat_season_choice} {SEASON_TYPES[chat_stype_choice].lower()}unda"
+            if chat_season_choice != "Tüm sezonlar"
+            else f"aynı sezon ve {SEASON_TYPES[chat_stype_choice].lower()} türünde"
+        )
+
+        if player_a and player_b:
+            st.markdown(
+                f"**Seçilen eşleşme:** `{player_a['display_name']}` ({player_a['nfl_position']}, {player_a['teams']}) "
+                f"**VS** `{player_b['display_name']}` ({player_b['nfl_position']}, {player_b['teams']})"
+            )
+            a_ref = f"{player_a['display_name']} (nfl_id: {player_a['nfl_id']})"
+            b_ref = f"{player_b['display_name']} (nfl_id: {player_b['nfl_id']})"
+            with ctrl_col3:
+                st.write("")
+                if st.button("İki oyuncuyu karşılaştır", key="chat_btn_compare_selected", type="primary", width="stretch"):
+                    st.session_state.pending_chat_example = (
+                        f"{a_ref} ve {b_ref} oyuncularını "
+                        f"{season_phrase} performans ve temel metrikler açısından karşılaştır."
+                    )
+            with ctrl_col4:
+                st.write("")
+                if st.button("Combine & profil karşılaştır", key="chat_btn_profile_selected", width="stretch"):
+                    st.session_state.pending_chat_example = (
+                        f"{a_ref} ve {b_ref} oyuncularının "
+                        "Combine ölçümlerini ve profillerini karşılaştır."
+                    )
+        elif player_a or player_b:
+            single_player = player_a or player_b
+            single_ref = f"{single_player['display_name']} (nfl_id: {single_player['nfl_id']})"
+            st.markdown(
+                f"**Seçili oyuncu:** `{single_player['display_name']}` ({single_player['nfl_position']}, {single_player['teams']}) "
+                "· Karşılaştırmak için diğer taraftan ikinci bir oyuncu daha seçebilirsiniz."
+            )
+            with ctrl_col3:
+                st.write("")
+                if st.button("Seçili oyuncuyu analiz et", key="chat_btn_analyze_selected", type="primary", width="stretch"):
+                    st.session_state.pending_chat_example = (
+                        f"{single_ref} için {season_phrase} performansını ve profilini özetle."
+                    )
+            with ctrl_col4:
+                st.write("")
+                if st.button("Benzer oyuncuları sor", key="chat_btn_similar_selected", width="stretch"):
+                    st.session_state.pending_chat_example = (
+                        f"{single_ref} ile Combine ölçümleri en benzer oyuncuları ve farklarını özetle."
+                    )
+        else:
+            st.info("Karşılaştırma başlatmak için yukarıdaki iki listeden birer oyuncu seçin.")
+
+    action_col1, action_col2 = st.columns([1, 5])
+    with action_col1:
+        if st.button("Konuşmayı temizle", key="chat_clear_btn"):
+            st.session_state.messages = []
     if "messages" not in st.session_state:
         st.session_state.messages = []
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
-            show_evidence(message.get("evidence"))
     if st.session_state.messages:
         transcript = "\n\n".join(
             f"## {'Kullanıcı' if m['role'] == 'user' else 'Asistan'}\n\n{m['content']}"
             for m in st.session_state.messages
         )
-        st.download_button("Konuşmayı indir", transcript, file_name="nfl_analiz.md", mime="text/markdown")
-    st.caption("Örnek sorular")
+        with action_col2:
+            st.download_button("Konuşmayı indir", transcript, file_name="nfl_analiz.md", mime="text/markdown")
+
+    for message in st.session_state.messages:
+        with st.chat_message(message["role"]):
+            st.markdown(message["content"])
+            show_evidence(message.get("evidence"))
+
+    st.caption("Hızlı örnek sorular")
     example_columns = st.columns(3)
+    if player_a and player_b:
+        compare_prompt = (
+            f"{player_a['display_name']} ve {player_b['display_name']} "
+            "oyuncularını aynı sezon ve maç türünde karşılaştır."
+        )
+    elif player_a or player_b:
+        single_player = player_a or player_b
+        compare_prompt = (
+            f"{single_player['display_name']} oyuncusunun profilini, Combine ölçümlerini "
+            "ve sezon performansını özetle."
+        )
+    elif len(all_roster_rows) >= 2:
+        compare_prompt = (
+            f"{all_roster_rows[0]['display_name']} ve {all_roster_rows[1]['display_name']} "
+            "oyuncularını aynı sezon ve maç türünde karşılaştır."
+        )
+    else:
+        compare_prompt = "Dataset içindeki en çok maça çıkan oyuncuları listele."
+
     examples = [
         ("Veri kapsamı", "Dataset hangi sezonları ve maç türlerini içeriyor?"),
-        ("Oyuncu karşılaştır", "<Oyuncu A> ve <Oyuncu B>'yi aynı sezon ve maç türünde karşılaştır."),
+        ("Oyuncu karşılaştır" if not ((player_a and not player_b) or (player_b and not player_a)) else "Seçili oyuncu özeti", compare_prompt),
         ("Kanıt sınırı", "Üçüncü hakta 3–6 yard mesafede hangi rota daha çok first down kazandırıyor?"),
     ]
     for column, (label, prompt) in zip(example_columns, examples):
@@ -737,8 +1229,15 @@ with chat:
                 response = answer(question, history, client_id=client_id)
             st.session_state.messages.extend([{"role": "user", "content": question},
                                               {"role": "assistant", "content": response["answer"],
-                                               "evidence": response["evidence"]}])
+                                               "evidence": response["evidence"],
+                                               "provider": response.get("provider"),
+                                               "failover_note": response.get("failover_note")}])
             with st.chat_message("assistant"):
+                if response.get("provider"):
+                    st.caption(
+                        f"Sağlayıcı: {response['provider']} (`{response.get('model', '')}`)"
+                        + (f" · Otomatik geçiş: {response['failover_note']}" if response.get("failover_note") else "")
+                    )
                 st.markdown(response["answer"])
                 show_evidence(response["evidence"])
         except LimitExceeded as exc:

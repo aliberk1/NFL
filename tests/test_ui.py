@@ -100,6 +100,23 @@ def test_chat_ui_submits_question_and_renders_response(ui):
     assert any(message.value == "Test yanıtı" for message in ui.markdown)
 
 
+def test_chat_roster_search_select_and_compare(ui):
+    assert any("Oyuncu Karşılaştırma Paneli (3 oyuncu)" == item.value for item in ui.subheader)
+    ui.text_input(key="chat_search_a").set_value("A Player").run()
+    assert not ui.exception
+    assert any("Liste: 1 / 3 oyuncu" in item.value for item in ui.caption)
+    select_a = ui.selectbox(key="chat_select_a")
+    select_a.set_value(select_a.options[1]).run()
+    ui.text_input(key="chat_search_b").set_value("C Player").run()
+    select_b = ui.selectbox(key="chat_select_b")
+    select_b.set_value(select_b.options[1]).run()
+    assert not ui.exception
+    ui.button(key="chat_btn_compare_selected").click().run()
+    assert not ui.exception
+    assert any("A Player" in item.value and "C Player" in item.value for item in ui.markdown)
+    assert any(item.value == "Test yanıtı" for item in ui.markdown)
+
+
 def _setup_ui_mocks(monkeypatch, tmp_path):
     monkeypatch.setattr(streamlit, "image", lambda *args, **kwargs: None)
     monkeypatch.setattr(streamlit, "dataframe", lambda *args, **kwargs: None)

@@ -1,0 +1,511 @@
+nfl_id,display_name,nfl_position,position_group,draft_year,readiness_score,starter_target_score,strong_metrics,weak_metrics
+55867,Will Anderson,DE,DL,2023,97.5,28.4,"tackles_per_game, ten_yd_split",
+55870,Paris Johnson,T,OL,2023,27.5,45.1,"bench_reps, trk_peak_s","peak_pressure_prob_mean, pressure_allowed_rate"
+55874,Darnell Wright,T,OL,2023,85.1,45.1,"time_to_pressure_allowed_mean, sack_allowed_rate","ten_yd_split, peak_pressure_prob_mean"
+55875,Peter Skoronski,G,OL,2023,74.5,45.1,"time_to_pressure_allowed_mean, bench_reps","epa_per_play, three_cone"
+55877,Lukas Van Ness,DE,DL,2023,59.6,28.4,"three_cone, forty","bench_reps, vertical"
+55878,Broderick Jones,T,OL,2023,23.2,45.1,"ten_yd_split, trk_peak_s","sack_allowed_rate, pressure_allowed_rate"
+55879,Will McDonald,OLB,LB,2023,67.0,67.0,"broad_jump, sacks_per_game",trk_peak_a
+55884,Jaxon Smith-Njigba,WR,WR,2023,99.2,35.6,"short_shuttle, three_cone","vertical, trk_peak_s"
+55885,Quentin Johnston,WR,WR,2023,76.2,35.6,"broad_jump, vertical","separation_mean, epa_per_play"
+55887,Jordan Addison,WR,WR,2023,40.6,35.6,"rec_yards_per_game, yac_over_expected_mean","ten_yd_split, vertical"
+55888,Deonte Banks,CB,DB,2023,18.3,68.8,"broad_jump, vertical","assists_per_game, tackles_per_game"
+55891,Anton Harrison,T,OL,2023,45.5,45.1,"time_to_pressure_allowed_mean, epa_per_play","peak_pressure_prob_mean, sack_allowed_rate"
+55900,Michael Mayer,TE,TE,2023,61.0,76.0,"targets_per_route, rec_yards_per_game","epa_per_play, ten_yd_split"
+55901,Steve Avila,G,OL,2023,40.6,45.1,"epa_per_play, peak_pressure_prob_mean","ten_yd_split, trk_peak_s"
+55903,Matthew Bergeron,G,OL,2023,28.0,45.1,"trk_peak_s, sack_allowed_rate","pressure_allowed_rate, epa_per_play"
+55904,Jonathan Mingo,WR,WR,2023,9.6,35.6,"vertical, trk_top_s","separation_mean, rec_yards_per_game"
+55905,Isaiah Foskey,DE,DL,2023,11.2,28.4,"time_to_pressure_mean, player_get_off_mean","tackles_per_game, tfl_per_game"
+55909,Julius Brents,CB,DB,2023,10.4,68.8,"broad_jump, three_cone","trk_peak_s, ten_yd_split"
+55910,Brian Branch,SS,DB,2023,94.2,68.8,"tackles_per_game, tfl_per_game","trk_peak_s, forty"
+55911,Keion White,DE,DL,2023,25.0,28.4,"bench_reps, player_get_off_mean","time_to_pressure_mean, tackles_per_game"
+55912,Quan Martin,FS,DB,2023,96.8,68.8,"vertical, ten_yd_split",
+55913,Cody Mauch,G,OL,2023,91.5,45.1,"time_to_pressure_allowed_mean, three_cone","trk_peak_s, sack_allowed_rate"
+55914,Keeanu Benton,DT,DL,2023,37.6,28.4,"tackles_per_game, sacks_per_game","trk_peak_s, trk_peak_a"
+55915,Jayden Reed,WR,WR,2023,20.7,35.6,"epa_per_play, separation_mean","yac_over_expected_mean, ten_yd_split"
+55916,Cam Smith,CB,DB,2023,21.9,68.8,"broad_jump, ten_yd_split","assists_per_game, trk_top_s"
+55918,Gervon Dexter,DT,DL,2023,33.8,28.4,"sacks_per_game, tackles_per_game","ten_yd_split, player_get_off_mean"
+55919,Tuli Tuipulotu,OLB,LB,2023,85.7,67.0,"sacks_per_game, tfl_per_game","player_get_off_mean, time_to_pressure_mean"
+55920,Rashee Rice,WR,WR,2023,91.1,35.6,"yac_mean, ten_yd_split","trk_peak_s, trk_top_s"
+55921,Tyrique Stevenson,CB,DB,2023,59.0,68.8,"forced_fumbles_per_game, ten_yd_split","short_shuttle, trk_peak_s"
+55922,John Michael Schmitz,C,OL,2023,61.9,45.1,"pressure_allowed_rate, time_to_pressure_allowed_mean","ten_yd_split, sack_allowed_rate"
+55924,O'Cyrus Torrence,G,OL,2023,44.8,45.1,"time_to_pressure_allowed_mean, epa_per_play","trk_peak_s, ten_yd_split"
+55927,Juice Scruggs,G,OL,2023,31.6,45.1,"peak_pressure_prob_mean, epa_per_play","time_to_pressure_allowed_mean, short_shuttle"
+55928,Marvin Mims,WR,WR,2023,29.6,35.6,"separation_mean, trk_top_s",ten_yd_split
+55929,Zacch Pickens,DT,DL,2023,15.0,28.4,"tackles_per_game, broad_jump","tfl_per_game, trk_peak_a"
+55930,Tyler Steen,G,OL,2023,72.9,45.1,"bench_reps, sack_allowed_rate",trk_peak_s
+55931,Sydney Brown,SS,DB,2023,3.6,68.8,"vertical, broad_jump","trk_top_s, tackles_per_game"
+55934,Tank Dell,WR,WR,2023,56.3,35.6,"ten_yd_split, rec_yards_per_game","broad_jump, yac_over_expected_mean"
+55938,Jalin Hyatt,WR,WR,2023,11.8,35.6,"broad_jump, ten_yd_split","yac_mean, rec_yards_per_game"
+55939,Cedric Tillman,WR,WR,2023,14.7,35.6,"broad_jump, ten_yd_split","trk_top_s, epa_per_play"
+55942,Byron Young,OLB,LB,2023,91.7,67.0,"broad_jump, vertical","time_to_pressure_mean, player_get_off_mean"
+55943,Tucker Kraft,TE,TE,2023,99.3,76.0,"rec_yards_per_game, yac_over_expected_mean",vertical
+55947,YaYa Diaby,OLB,LB,2023,75.3,67.0,"tfl_per_game, ten_yd_split",trk_peak_s
+55948,Riley Moss,CB,DB,2023,90.2,68.8,"ten_yd_split, trk_top_s",
+55958,Darnell Washington,TE,TE,2023,81.7,76.0,"short_shuttle, yac_over_expected_mean","trk_peak_s, vertical"
+55959,Michael Wilson,WR,WR,2023,70.8,35.6,"rec_yards_per_game, ten_yd_split","forty, trk_peak_s"
+55960,Jordan Battle,SS,DB,2023,96.2,68.8,"assists_per_game, forced_fumbles_per_game","ten_yd_split, forty"
+55962,Ricky Stromberg,C,OL,2023,12.9,45.1,"sack_allowed_rate, peak_pressure_prob_mean","time_to_pressure_allowed_mean, ten_yd_split"
+55963,Siaki Ika,DT,DL,2023,1.3,28.4,"player_get_off_mean, trk_peak_a","forty, ten_yd_split"
+55965,Tre Tucker,WR,WR,2023,52.7,35.6,"ten_yd_split, rec_yards_per_game",epa_per_play
+55968,Nick Saldiveri,G,OL,2023,6.3,45.1,"trk_peak_s, short_shuttle","time_to_pressure_allowed_mean, peak_pressure_prob_mean"
+55970,Kelee Ringo,CB,DB,2023,15.6,68.8,"forty, forced_fumbles_per_game","assists_per_game, vertical"
+55971,Blake Freeland,T,OL,2023,17.9,45.1,"sack_allowed_rate, ten_yd_split","pressure_allowed_rate, peak_pressure_prob_mean"
+55973,Anthony Bradford,G,OL,2023,75.8,45.1,"bench_reps, peak_pressure_prob_mean","trk_peak_s, three_cone"
+55974,Dylan Horton,DE,DL,2023,10.4,28.4,"player_get_off_mean, broad_jump","bench_reps, time_to_pressure_mean"
+55975,Adetomiwa Adebawore,DT,DL,2023,48.9,28.4,"forty, ten_yd_split","time_to_pressure_mean, trk_peak_a"
+55976,Dawand Jones,T,OL,2023,2.4,45.1,,"ten_yd_split, trk_peak_s"
+55978,Clark Phillips,CB,DB,2023,13.5,68.8,"forced_fumbles_per_game, ten_yd_split","trk_peak_s, vertical"
+55982,Sidy Sow,G,OL,2023,27.8,45.1,"trk_peak_s, three_cone",ten_yd_split
+55983,Braeden Daniels,G,OL,2023,41.4,45.1,"ten_yd_split, three_cone",
+55984,Chamarri Conner,SS,DB,2023,95.7,68.8,"tackles_per_game, forced_fumbles_per_game","ten_yd_split, trk_peak_s"
+55987,Jon Gaines,C,OL,2023,42.3,45.1,"three_cone, short_shuttle","epa_per_play, peak_pressure_prob_mean"
+55988,Cameron Young,NT,DL,2023,8.3,28.4,,"ten_yd_split, forty"
+55989,Tavius Robinson,OLB,LB,2023,15.3,67.0,"sacks_per_game, tackles_per_game","short_shuttle, player_get_off_mean"
+55990,Derius Davis,WR,WR,2023,6.2,35.6,"ten_yd_split, forty","targets_per_route, rec_yards_per_game"
+55991,Isaiah McGuire,DE,DL,2023,49.3,28.4,"player_get_off_mean, vertical",
+55995,Tyler Lacy,DE,DL,2023,11.2,28.4,"bench_reps, broad_jump","time_to_pressure_mean, player_get_off_mean"
+55998,Tyler Scott,WR,WR,2023,7.6,35.6,"broad_jump, ten_yd_split","rec_yards_per_game, trk_top_s"
+55999,Jay Ward,SS,DB,2023,2.5,68.8,"broad_jump, forced_fumbles_per_game","trk_top_s, tackles_per_game"
+56001,Yasir Abdullah,OLB,LB,2023,31.9,67.0,"forty, broad_jump",
+56003,Darius Rush,CB,DB,2023,2.4,68.8,"forty, forced_fumbles_per_game","trk_top_s, tackles_per_game"
+56007,Cameron Mitchell,CB,DB,2023,13.0,68.8,"ten_yd_split, forced_fumbles_per_game","tackles_per_game, assists_per_game"
+56010,Jammie Robinson,SS,DB,2023,2.5,68.8,,"trk_top_s, broad_jump"
+56012,Josh Whyle,TE,TE,2023,3.8,76.0,"epa_per_play, separation_mean","targets_per_route, trk_peak_s"
+56015,Justin Shorter,WR,WR,2023,3.1,35.6,"epa_per_play, separation_mean","trk_peak_s, trk_top_s"
+56020,Darrell Luter,CB,DB,2023,14.3,68.8,"vertical, trk_peak_s","short_shuttle, ten_yd_split"
+56021,Jordan McFadden,G,OL,2023,27.7,45.1,"ten_yd_split, three_cone",short_shuttle
+56023,Daniel Scott,SS,DB,2023,0.8,68.8,"trk_peak_s, three_cone","assists_per_game, tackles_per_game"
+56025,Antonio Johnson,SS,DB,2023,11.6,68.8,"forced_fumbles_per_game, tfl_per_game","vertical, ten_yd_split"
+56026,Nick Hampton,OLB,LB,2023,7.8,67.0,"trk_peak_s, forty","tackles_per_game, player_get_off_mean"
+56027,Will Mallory,TE,TE,2023,14.7,76.0,"trk_peak_s, forty",bench_reps
+56034,Asim Richards,T,OL,2023,5.5,45.1,,"peak_pressure_prob_mean, pressure_allowed_rate"
+56035,Christopher Smith,FS,DB,2023,0.4,68.8,forced_fumbles_per_game,"tackles_per_game, forty"
+56036,Payne Durham,TE,TE,2023,2.2,76.0,"yac_mean, separation_mean","forty, targets_per_route"
+56038,Robert Beal,DE,DL,2023,20.7,28.4,"forty, trk_peak_s","tackles_per_game, tfl_per_game"
+56040,Davis Allen,TE,TE,2023,22.1,76.0,"vertical, epa_per_play","forty, ten_yd_split"
+56042,Puka Nacua,WR,WR,2023,98.7,35.6,"rec_yards_per_game, targets_per_route","trk_peak_s, trk_top_s"
+56045,Kei'Trel Clark,CB,DB,2023,4.3,68.8,"ten_yd_split, forced_fumbles_per_game","trk_peak_s, tackles_per_game"
+56052,Kayshon Boutte,WR,WR,2023,19.7,35.6,"epa_per_play, rec_yards_per_game","vertical, broad_jump"
+56055,Luke Wypler,C,OL,2023,29.1,45.1,"short_shuttle, bench_reps","epa_per_play, ten_yd_split"
+56056,Trey Palmer,WR,WR,2023,13.9,35.6,"forty, ten_yd_split","targets_per_route, rec_yards_per_game"
+56059,Keondre Coburn,NT,DL,2023,5.7,28.4,"time_to_pressure_mean, trk_peak_a","broad_jump, ten_yd_split"
+56060,A.T. Perry,WR,WR,2023,17.8,35.6,"broad_jump, epa_per_play","ten_yd_split, yac_mean"
+56061,Jose Ramirez,OLB,LB,2023,7.4,67.0,"three_cone, trk_peak_a","time_to_pressure_mean, forty"
+56062,Elijah Higgins,TE,TE,2023,27.2,76.0,"forty, yac_over_expected_mean","targets_per_route, trk_peak_s"
+56066,Jarrett Patterson,C,OL,2023,30.2,45.1,"sack_allowed_rate, pressure_allowed_rate","three_cone, bench_reps"
+56070,Xavier Hutchinson,WR,WR,2023,17.1,35.6,"epa_per_play, rec_yards_per_game","broad_jump, short_shuttle"
+56071,Andrei Iosivas,WR,WR,2023,32.6,35.6,"short_shuttle, ten_yd_split","trk_peak_s, targets_per_route"
+56075,Demario Douglas,WR,WR,2023,32.7,35.6,"broad_jump, separation_mean","short_shuttle, ten_yd_split"
+56078,Dante Stills,DE,DL,2023,15.2,28.4,"tackles_per_game, forty","bench_reps, trk_peak_a"
+56084,Antoine Green,WR,WR,2023,2.5,35.6,short_shuttle,"targets_per_route, separation_mean"
+56085,Zack Kuntz,TE,TE,2023,29.6,76.0,"vertical, short_shuttle",
+56086,Jaylon Jones,CB,DB,2023,5.5,68.8,"ten_yd_split, forced_fumbles_per_game","trk_peak_s, forty"
+56089,DeMarcco Hellams,SS,DB,2023,0.5,68.8,"trk_peak_s, forced_fumbles_per_game","tackles_per_game, vertical"
+56090,Jovaughn Gwyn,C,OL,2023,5.3,45.1,"bench_reps, trk_peak_s","time_to_pressure_allowed_mean, epa_per_play"
+56095,Nick Broeker,G,OL,2023,19.9,45.1,short_shuttle,"ten_yd_split, trk_peak_s"
+56096,Nesta Jade Silvera,DT,DL,2023,3.4,28.4,player_get_off_mean,"trk_peak_a, forty"
+56099,Jason Taylor,FS,DB,2023,4.6,68.8,"vertical, forced_fumbles_per_game","trk_top_s, assists_per_game"
+56103,Ryan Hayes,T,OL,2023,27.2,45.1,"three_cone, ten_yd_split",
+56107,Anthony Johnson,FS,DB,2023,0.7,68.8,"forced_fumbles_per_game, vertical","tackles_per_game, trk_top_s"
+56109,Jalen Brooks,WR,WR,2023,3.0,35.6,"yac_over_expected_mean, yac_mean","forty, three_cone"
+56112,Brayden Willis,TE,TE,2023,5.6,76.0,trk_peak_s,"three_cone, rec_yards_per_game"
+56113,Brandon Hill,SS,DB,2023,18.5,68.8,"ten_yd_split, forty","vertical, broad_jump"
+56117,Alex Austin,CB,DB,2023,5.3,68.8,"tfl_per_game, forced_fumbles_per_game","vertical, forty"
+56118,Ronnie Bell,WR,WR,2023,15.4,35.6,"trk_top_s, short_shuttle","yac_mean, broad_jump"
+56119,Gervarrius Owens,FS,DB,2023,11.8,68.8,"vertical, broad_jump",
+56121,Grant DuBose,WR,WR,2023,3.7,35.6,"ten_yd_split, three_cone","epa_per_play, yac_over_expected_mean"
+56183,Emil Ekiyor,G,OL,2023,17.3,45.1,,bench_reps
+56198,Dontay Demus,WR,WR,2023,9.6,35.6,,"short_shuttle, forty"
+56203,Tashawn Manning,G,OL,2023,16.2,45.1,,"ten_yd_split, three_cone"
+56207,Travis Vokolek,TE,TE,2023,6.5,76.0,,"rec_yards_per_game, trk_peak_s"
+56218,Brenton Cox,DE,DL,2023,23.1,28.4,"time_to_pressure_mean, player_get_off_mean",tackles_per_game
+56220,Malik Heath,WR,WR,2023,3.2,35.6,"epa_per_play, yac_over_expected_mean","forty, short_shuttle"
+56228,Habakkuk Baldonado,DE,DL,2023,14.9,28.4,"three_cone, broad_jump",bench_reps
+56232,Bryce Ford-Wheaton,WR,WR,2023,25.2,35.6,"vertical, forty","three_cone, ten_yd_split"
+56238,Jadon Haselwood,WR,WR,2023,9.1,35.6,vertical,"forty, ten_yd_split"
+56239,Joseph Ngata,WR,WR,2023,9.9,35.6,broad_jump,"ten_yd_split, vertical"
+56248,Jason Brownlee,WR,WR,2023,5.2,35.6,"vertical, broad_jump","separation_mean, rec_yards_per_game"
+56250,Trey Dean,SS,DB,2023,5.1,68.8,"vertical, broad_jump","forty, ten_yd_split"
+56344,Connor Galvin,T,OL,2023,26.0,45.1,bench_reps,"short_shuttle, three_cone"
+56347,Brandon Joseph,SS,DB,2023,2.1,68.8,"trk_top_s, forced_fumbles_per_game","vertical, forty"
+56361,Jaray Jenkins,WR,WR,2023,4.9,35.6,,"vertical, forty"
+56363,Leonard Taylor,TE,TE,2023,14.2,76.0,,
+56365,D.J. Dale,DT,DL,2023,5.6,28.4,,"broad_jump, vertical"
+56371,Jalen Wayne,WR,WR,2023,10.5,35.6,broad_jump,"vertical, forty"
+56400,Blake Whiteheart,TE,TE,2023,0.8,76.0,vertical,"yac_over_expected_mean, epa_per_play"
+56408,Lonnie Phelps,DE,DL,2023,38.8,28.4,"bench_reps, forty",
+56450,T.J. Bass,G,OL,2023,79.2,45.1,"sack_allowed_rate, epa_per_play","ten_yd_split, trk_peak_s"
+56451,Earl Bostick,T,OL,2023,32.5,45.1,ten_yd_split,
+56456,Isaiah Land,DE,DL,2023,19.9,28.4,"broad_jump, forty",bench_reps
+56461,Tyrus Wheat,DE,DL,2023,20.3,28.4,"ten_yd_split, trk_peak_a","tackles_per_game, vertical"
+56471,Jake Bobo,WR,WR,2023,5.1,35.6,separation_mean,"trk_top_s, epa_per_play"
+56474,Arquon Bush,CB,DB,2023,9.4,68.8,,"broad_jump, vertical"
+56497,Jalen Redmond,DE,DL,2023,80.1,28.4,"tackles_per_game, tfl_per_game","trk_peak_s, trk_peak_a"
+56510,Thomas Incoom,OLB,LB,2023,8.7,67.0,"time_to_pressure_mean, player_get_off_mean","vertical, tackles_per_game"
+56514,P.J. Mustipher,NT,DL,2023,2.2,28.4,"tackles_per_game, time_to_pressure_mean","forty, broad_jump"
+56518,Alan Ali,C,OL,2023,27.2,45.1,,
+56541,Rakim Jarrett,WR,WR,2023,9.5,35.6,"ten_yd_split, epa_per_play","separation_mean, yac_mean"
+56543,Kaevon Merriweather,SS,DB,2023,0.2,68.8,"forced_fumbles_per_game, trk_top_s","trk_peak_s, tackles_per_game"
+56559,Mitch Tinsley,WR,WR,2023,4.9,35.6,"ten_yd_split, targets_per_route","forty, broad_jump"
+56563,Jacob Copeland,WR,WR,2023,7.4,35.6,"ten_yd_split, forty","short_shuttle, vertical"
+56567,Tyreque Jones,FS,DB,2023,3.9,68.8,,"ten_yd_split, short_shuttle"
+56571,Caleb Murphy,OLB,LB,2023,2.5,67.0,"trk_peak_s, trk_peak_a","forty, vertical"
+56572,John Ojukwu,T,OL,2023,13.2,45.1,"trk_peak_s, time_to_pressure_allowed_mean","sack_allowed_rate, epa_per_play"
+56581,Jerrod Clark,DT,DL,2023,5.8,28.4,,"ten_yd_split, forty"
+56625,Mark Evans,T,OL,2023,2.8,45.1,,"bench_reps, ten_yd_split"
+56629,Anthony Johnson,CB,DB,2023,5.1,68.8,,"vertical, forty"
+56636,McClendon Curtis,G,OL,2023,10.2,45.1,three_cone,"short_shuttle, ten_yd_split"
+56645,Dalton Wagner,T,OL,2023,20.2,45.1,,bench_reps
+56648,Ikenna Enechukwu,OLB,LB,2023,9.9,67.0,broad_jump,"ten_yd_split, vertical"
+56662,Rashad Torrence,FS,DB,2023,5.5,68.8,,"forty, ten_yd_split"
+57126,Joe Alt,T,OL,2024,71.5,45.1,"three_cone, epa_per_play",trk_peak_s
+57128,J.C. Latham,T,OL,2024,61.2,45.1,"time_to_pressure_allowed_mean, trk_peak_s","epa_per_play, peak_pressure_prob_mean"
+57130,Rome Odunze,WR,WR,2024,78.5,35.6,"short_shuttle, rec_yards_per_game","trk_top_s, trk_peak_s"
+57135,Taliese Fuaga,T,OL,2024,17.2,45.1,ten_yd_split,"epa_per_play, sack_allowed_rate"
+57136,Laiatu Latu,DE,DL,2024,89.6,28.4,"tfl_per_game, sacks_per_game",
+57137,Byron Murphy,DT,DL,2024,52.2,28.4,"sacks_per_game, tackles_per_game","trk_peak_a, trk_peak_s"
+57140,Jared Verse,OLB,LB,2024,65.6,67.0,"tackles_per_game, broad_jump","trk_peak_s, three_cone"
+57141,Troy Fautanu,T,OL,2024,59.0,45.1,"ten_yd_split, time_to_pressure_allowed_mean",
+57142,Chop Robinson,OLB,LB,2024,77.0,67.0,"short_shuttle, ten_yd_split","tfl_per_game, tackles_per_game"
+57143,Quinyon Mitchell,CB,DB,2024,21.2,68.8,"forty, forced_fumbles_per_game","trk_peak_s, assists_per_game"
+57144,Brian Thomas,WR,WR,2024,72.0,35.6,"forty, ten_yd_split","separation_mean, trk_peak_s"
+57145,Terrion Arnold,CB,DB,2024,56.1,68.8,"trk_top_s, trk_peak_s","forty, tfl_per_game"
+57148,Darius Robinson,DT,DL,2024,17.1,28.4,"vertical, tackles_per_game","trk_peak_s, trk_peak_a"
+57150,Tyler Guyton,T,OL,2024,29.2,45.1,"epa_per_play, three_cone","time_to_pressure_allowed_mean, trk_peak_s"
+57152,Ricky Pearsall,WR,WR,2024,91.5,35.6,"vertical, three_cone","ten_yd_split, yac_mean"
+57153,Xavier Legette,WR,WR,2024,31.1,35.6,"vertical, forty","yac_mean, yac_over_expected_mean"
+57154,Keon Coleman,WR,WR,2024,25.7,35.6,"epa_per_play, targets_per_route","forty, trk_top_s"
+57155,Ladd McConkey,WR,WR,2024,60.6,35.6,"yac_over_expected_mean, rec_yards_per_game","trk_peak_s, separation_mean"
+57156,Ruke Orhorhoro,DT,DL,2024,31.9,28.4,"bench_reps, sacks_per_game",trk_peak_s
+57158,Ja'Lynn Polk,WR,WR,2024,7.0,35.6,"broad_jump, ten_yd_split","separation_mean, yac_over_expected_mean"
+57159,T'Vondre Sweat,NT,DL,2024,23.4,28.4,"tackles_per_game, tfl_per_game","time_to_pressure_mean, broad_jump"
+57160,Braden Fiske,DE,DL,2024,28.4,28.4,"player_get_off_mean, time_to_pressure_mean",
+57163,Kamari Lassiter,CB,DB,2024,92.8,68.8,"three_cone, tfl_per_game",trk_peak_s
+57164,Max Melton,CB,DB,2024,36.6,68.8,"broad_jump, vertical",trk_peak_s
+57165,Jackson Powers-Johnson,G,OL,2024,21.8,45.1,"bench_reps, peak_pressure_prob_mean","time_to_pressure_allowed_mean, sack_allowed_rate"
+57168,Tyler Nubin,SS,DB,2024,87.7,68.8,"tfl_per_game, tackles_per_game","trk_top_s, trk_peak_s"
+57169,Maason Smith,DT,DL,2024,5.3,28.4,"player_get_off_mean, time_to_pressure_mean","tackles_per_game, broad_jump"
+57171,Mike Sainristil,CB,DB,2024,75.1,68.8,"short_shuttle, broad_jump",trk_peak_s
+57172,Zach Frazier,C,OL,2024,79.5,45.1,"peak_pressure_prob_mean, pressure_allowed_rate",trk_peak_s
+57173,Adonai Mitchell,WR,WR,2024,40.9,35.6,"broad_jump, forty","epa_per_play, yac_mean"
+57174,Ben Sinnott,TE,TE,2024,12.6,76.0,"vertical, three_cone","targets_per_route, yac_over_expected_mean"
+57176,Patrick Paul,T,OL,2024,58.2,45.1,"trk_peak_s, bench_reps",epa_per_play
+57177,Marshawn Kneeland,DE,DL,2024,40.1,28.4,"three_cone, trk_peak_s",bench_reps
+57179,Javon Bullard,SS,DB,2024,68.8,68.8,"forced_fumbles_per_game, ten_yd_split","trk_peak_s, trk_top_s"
+57180,Blake Fisher,T,OL,2024,15.2,45.1,"sack_allowed_rate, time_to_pressure_allowed_mean","epa_per_play, trk_peak_s"
+57181,Cole Bishop,SS,DB,2024,81.9,68.8,"trk_peak_s, tackles_per_game",trk_top_s
+57183,Roger Rosengarten,T,OL,2024,74.2,45.1,"time_to_pressure_allowed_mean, ten_yd_split","peak_pressure_prob_mean, sack_allowed_rate"
+57184,Kingsley Suamataia,G,OL,2024,84.5,45.1,"bench_reps, time_to_pressure_allowed_mean",
+57185,Renardo Green,CB,DB,2024,61.8,68.8,"broad_jump, forced_fumbles_per_game","trk_peak_s, tfl_per_game"
+57189,Caedan Wallace,G,OL,2024,24.3,45.1,ten_yd_split,trk_peak_s
+57191,Andru Phillips,CB,DB,2024,58.5,68.8,"tfl_per_game, broad_jump",
+57194,Cooper Beebe,C,OL,2024,49.9,45.1,"peak_pressure_prob_mean, time_to_pressure_allowed_mean","bench_reps, trk_peak_s"
+57195,Bralen Trice,OLB,LB,2024,11.3,67.0,,"forty, ten_yd_split"
+57198,Delmar Glaze,T,OL,2024,12.8,45.1,"bench_reps, ten_yd_split","sack_allowed_rate, epa_per_play"
+57199,Calen Bullock,FS,DB,2024,56.5,68.8,"forced_fumbles_per_game, ten_yd_split",tfl_per_game
+57201,Jermaine Burton,WR,WR,2024,11.7,35.6,"trk_peak_s, trk_top_s","separation_mean, rec_yards_per_game"
+57202,Christian Haynes,G,OL,2024,64.7,45.1,"sack_allowed_rate, pressure_allowed_rate",bench_reps
+57203,Tip Reiman,TE,TE,2024,12.9,76.0,"ten_yd_split, bench_reps","trk_peak_s, yac_mean"
+57205,Roman Wilson,WR,WR,2024,14.5,35.6,"yac_mean, forty","yac_over_expected_mean, targets_per_route"
+57207,Dominick Puni,G,OL,2024,40.9,45.1,"short_shuttle, three_cone","ten_yd_split, trk_peak_s"
+57210,Tykee Smith,SS,DB,2024,87.8,68.8,"assists_per_game, tackles_per_game","ten_yd_split, trk_top_s"
+57211,Elijah Jones,CB,DB,2024,17.0,68.8,"vertical, broad_jump",trk_peak_s
+57213,Jalen McMillan,WR,WR,2024,52.1,35.6,"separation_mean, rec_yards_per_game","trk_peak_s, three_cone"
+57215,Jalyx Hunt,OLB,LB,2024,48.8,67.0,"vertical, broad_jump",time_to_pressure_mean
+57216,DeWayne Carter,DT,DL,2024,21.2,28.4,"tfl_per_game, tackles_per_game","three_cone, player_get_off_mean"
+57217,Jarrian Jones,CB,DB,2024,18.3,68.8,"tfl_per_game, forty",assists_per_game
+57218,McKinnley Jackson,DT,DL,2024,1.6,28.4,trk_peak_s,"vertical, tackles_per_game"
+57220,Kamren Kinchens,FS,DB,2024,48.2,68.8,"tackles_per_game, forced_fumbles_per_game","broad_jump, forty"
+57221,Luke McCaffrey,WR,WR,2024,37.3,35.6,"short_shuttle, three_cone","broad_jump, trk_peak_s"
+57222,Ja'Tavion Sanders,TE,TE,2024,24.9,76.0,"rec_yards_per_game, yac_over_expected_mean","yac_mean, epa_per_play"
+57223,Troy Franklin,WR,WR,2024,57.4,35.6,"targets_per_route, rec_yards_per_game","ten_yd_split, short_shuttle"
+57224,Layden Robinson,G,OL,2024,10.4,45.1,,"pressure_allowed_rate, sack_allowed_rate"
+57225,Dadrion Taylor-Demerson,FS,DB,2024,62.8,68.8,"assists_per_game, forty","trk_top_s, trk_peak_s"
+57226,Justin Eboigbe,DE,DL,2024,33.4,28.4,"sacks_per_game, tackles_per_game","forty, vertical"
+57228,Theo Johnson,TE,TE,2024,86.7,76.0,"ten_yd_split, vertical","yac_over_expected_mean, separation_mean"
+57230,Brandon Dorlus,DT,DL,2024,59.0,28.4,"tfl_per_game, sacks_per_game","vertical, time_to_pressure_mean"
+57231,Javon Baker,WR,WR,2024,4.5,35.6,vertical,"trk_peak_s, yac_mean"
+57232,Evan Williams,FS,DB,2024,79.2,68.8,"assists_per_game, vertical","trk_top_s, forty"
+57234,Devontez Walker,WR,WR,2024,24.6,35.6,"trk_top_s, trk_peak_s","separation_mean, targets_per_route"
+57238,Tanor Bortolini,C,OL,2024,50.7,45.1,"three_cone, short_shuttle","bench_reps, time_to_pressure_allowed_mean"
+57240,Mason McCormick,G,OL,2024,71.5,45.1,"ten_yd_split, short_shuttle","sack_allowed_rate, trk_peak_s"
+57242,A.J. Barner,TE,TE,2024,76.0,76.0,"rec_yards_per_game, targets_per_route",trk_peak_s
+57244,Cade Stover,TE,TE,2024,21.2,76.0,"targets_per_route, epa_per_play","trk_peak_s, short_shuttle"
+57252,Jared Wiley,TE,TE,2024,1.7,76.0,"vertical, trk_peak_s","separation_mean, targets_per_route"
+57253,Sione Vaki,RB,OTHER,2024,0.6,62.9,"broad_jump, vertical",
+57254,Jaden Hicks,SS,DB,2024,5.1,68.8,"forced_fumbles_per_game, trk_peak_s","short_shuttle, tackles_per_game"
+57256,Jacob Cowing,WR,WR,2024,7.1,35.6,"yac_over_expected_mean, yac_mean","broad_jump, targets_per_route"
+57257,Nehemiah Pritchett,CB,DB,2024,0.9,68.8,"ten_yd_split, forty","tackles_per_game, assists_per_game"
+57261,Cam Hart,CB,DB,2024,14.0,68.8,"trk_top_s, broad_jump","three_cone, ten_yd_split"
+57262,Sedrick Van Pran-Granger,C,OL,2024,72.0,45.1,"sack_allowed_rate, peak_pressure_prob_mean","short_shuttle, trk_peak_s"
+57263,Anthony Gould,WR,WR,2024,9.4,35.6,"ten_yd_split, vertical","targets_per_route, rec_yards_per_game"
+57265,Austin Booker,DE,DL,2024,84.9,28.4,"tackles_per_game, sacks_per_game",time_to_pressure_mean
+57266,Kris Abrams-Draine,CB,DB,2024,14.9,68.8,"trk_top_s, forced_fumbles_per_game","vertical, tackles_per_game"
+57267,Jarvis Brownlee,CB,DB,2024,94.5,68.8,"tackles_per_game, forced_fumbles_per_game",trk_peak_s
+57270,Josh Newton,CB,DB,2024,0.7,68.8,"forced_fumbles_per_game, short_shuttle","trk_peak_s, assists_per_game"
+57272,Jaylon Carlies,MLB,LB,2024,22.5,67.0,"ten_yd_split, forty",vertical
+57274,Deantre Prince,CB,DB,2024,8.8,68.8,"ten_yd_split, trk_top_s","assists_per_game, tackles_per_game"
+57277,Jamari Thrash,WR,WR,2024,4.6,35.6,"yac_over_expected_mean, yac_mean","three_cone, epa_per_play"
+57278,Chau Smith-Wade,CB,DB,2024,20.3,68.8,"forced_fumbles_per_game, tackles_per_game","forty, trk_top_s"
+57279,Mohamed Kamara,OLB,LB,2024,9.5,67.0,"trk_peak_a, ten_yd_split","trk_peak_s, tackles_per_game"
+57282,Dominique Hampton,SS,DB,2024,11.9,68.8,"short_shuttle, vertical","forty, ten_yd_split"
+57283,Christian Jones,T,OL,2024,20.4,45.1,"epa_per_play, pressure_allowed_rate","three_cone, sack_allowed_rate"
+57284,Jacob Monk,C,OL,2024,9.1,45.1,"ten_yd_split, sack_allowed_rate","epa_per_play, time_to_pressure_allowed_mean"
+57285,Jaylin Simpson,FS,DB,2024,12.9,68.8,"broad_jump, vertical","trk_top_s, trk_peak_s"
+57289,Javon Solomon,DE,DL,2024,18.8,28.4,"vertical, trk_peak_s","time_to_pressure_mean, tackles_per_game"
+57291,Bub Means,WR,WR,2024,28.6,35.6,"vertical, yac_over_expected_mean","epa_per_play, yac_mean"
+57293,Trevor Keegan,G,OL,2024,35.3,45.1,"trk_peak_s, ten_yd_split",
+57297,Walter Rouse,T,OL,2024,11.3,45.1,"trk_peak_s, pressure_allowed_rate","epa_per_play, sack_allowed_rate"
+57298,Logan Lee,DT,DL,2024,5.3,28.4,"three_cone, time_to_pressure_mean","tackles_per_game, player_get_off_mean"
+57299,Sataoa Laumea,T,OL,2024,17.4,45.1,"trk_peak_s, bench_reps","pressure_allowed_rate, peak_pressure_prob_mean"
+57300,Marcellas Dial,CB,DB,2024,4.4,68.8,"trk_top_s, vertical","assists_per_game, tackles_per_game"
+57302,Jha'Quan Jackson,WR,WR,2024,3.6,35.6,"trk_top_s, trk_peak_s","yac_over_expected_mean, broad_jump"
+57304,Malik Washington,WR,WR,2024,27.2,35.6,"vertical, separation_mean","trk_peak_s, trk_top_s"
+57305,Johnny Wilson,WR,WR,2024,5.7,35.6,"yac_over_expected_mean, epa_per_play","separation_mean, rec_yards_per_game"
+57309,Mekhi Wingo,DT,DL,2024,24.8,28.4,"ten_yd_split, tackles_per_game","tfl_per_game, broad_jump"
+57310,Dylan McMahon,C,OL,2024,12.9,45.1,"three_cone, short_shuttle","time_to_pressure_allowed_mean, sack_allowed_rate"
+57312,D.J. James,CB,DB,2024,18.9,68.8,"ten_yd_split, forty",
+57314,Tanner McLachlan,TE,TE,2024,15.4,76.0,"forty, vertical",
+57315,Ryan Watts,SS,DB,2024,12.5,68.8,"vertical, short_shuttle","forty, ten_yd_split"
+57317,Zion Logue,DT,DL,2024,4.3,28.4,sacks_per_game,"time_to_pressure_mean, ten_yd_split"
+57318,Patrick McMorris,SS,DB,2024,5.6,68.8,trk_peak_s,"broad_jump, trk_top_s"
+57330,Christian Mahogany,G,OL,2024,39.9,45.1,"ten_yd_split, short_shuttle","three_cone, time_to_pressure_allowed_mean"
+57331,Kamal Hadden,CB,DB,2024,3.8,68.8,"assists_per_game, forced_fumbles_per_game","trk_top_s, trk_peak_s"
+57334,Cedric Johnson,DE,DL,2024,49.4,28.4,"vertical, ten_yd_split",time_to_pressure_mean
+57335,Jarrett Kingston,T,OL,2024,9.2,45.1,"bench_reps, short_shuttle","time_to_pressure_allowed_mean, trk_peak_s"
+57336,Ryan Flournoy,WR,WR,2024,39.5,35.6,"broad_jump, targets_per_route","trk_peak_s, trk_top_s"
+57337,Beaux Limmer,C,OL,2024,29.4,45.1,"bench_reps, three_cone","trk_peak_s, sack_allowed_rate"
+57339,Daequan Hardy,CB,DB,2024,21.2,68.8,"vertical, ten_yd_split",
+57342,Javontae Jean-Baptiste,OLB,LB,2024,14.7,67.0,"broad_jump, sacks_per_game","time_to_pressure_mean, trk_peak_a"
+57344,Daijahn Anthony,FS,DB,2024,4.0,68.8,"trk_peak_s, forced_fumbles_per_game","broad_jump, tackles_per_game"
+57345,Brenden Rice,WR,WR,2024,13.4,35.6,,"broad_jump, ten_yd_split"
+57347,Myles Harden,CB,DB,2024,4.0,68.8,"short_shuttle, trk_peak_s","ten_yd_split, broad_jump"
+57349,M.J. Devonshire,CB,DB,2024,10.2,68.8,"vertical, forty","three_cone, short_shuttle"
+57351,Jaheim Bell,TE,TE,2024,2.6,76.0,"forty, vertical","yac_over_expected_mean, separation_mean"
+57353,Nathan Thomas,T,OL,2024,12.5,45.1,"epa_per_play, ten_yd_split","three_cone, pressure_allowed_rate"
+57355,Devaughn Vele,WR,WR,2024,16.6,35.6,"ten_yd_split, separation_mean","yac_mean, trk_top_s"
+57356,Myles Cole,DE,DL,2024,22.7,28.4,"trk_peak_a, broad_jump","player_get_off_mean, tackles_per_game"
+57357,Matt Lee,C,OL,2024,13.8,45.1,ten_yd_split,"trk_peak_s, epa_per_play"
+57358,Solomon Byrd,DE,DL,2024,18.6,28.4,"trk_peak_s, time_to_pressure_mean",
+57361,Tahj Washington,WR,WR,2024,6.9,35.6,"trk_peak_s, trk_top_s","epa_per_play, yac_over_expected_mean"
+57362,James Williams,ILB,LB,2024,56.1,67.0,"time_to_pressure_mean, tackles_per_game","broad_jump, vertical"
+57364,Justin Rogers,DT,DL,2024,10.8,28.4,,"vertical, broad_jump"
+57366,Devin Culp,TE,TE,2024,1.7,76.0,"ten_yd_split, forty","targets_per_route, separation_mean"
+57367,Marcus Harris,DT,DL,2024,11.5,28.4,bench_reps,"broad_jump, vertical"
+57368,C.J. Hanson,G,OL,2024,29.8,45.1,ten_yd_split,
+57372,Jaylen Harrell,OLB,LB,2024,29.8,67.0,"vertical, sacks_per_game","broad_jump, time_to_pressure_mean"
+57373,Cornelius Johnson,WR,WR,2024,16.5,35.6,"broad_jump, vertical",ten_yd_split
+57374,K.T. Leveston,T,OL,2024,5.6,45.1,"trk_peak_s, time_to_pressure_allowed_mean","epa_per_play, peak_pressure_prob_mean"
+57375,Kalen King,CB,DB,2024,11.8,68.8,"short_shuttle, vertical","forty, broad_jump"
+57376,Nick Gargiulo,G,OL,2024,35.6,45.1,"three_cone, bench_reps",
+57377,Jaylen Key,FS,DB,2024,5.9,68.8,"broad_jump, vertical","ten_yd_split, forty"
+57389,Ryan Cooper,CB,DB,2024,11.5,68.8,,
+57406,Gottlieb Ayedze,T,OL,2024,17.1,45.1,ten_yd_split,bench_reps
+57408,Anim Dankwah,T,OL,2024,21.3,45.1,ten_yd_split,bench_reps
+57409,Gabe Hall,DT,DL,2024,2.3,28.4,"broad_jump, vertical","trk_peak_a, trk_peak_s"
+57411,Andre' Sam,FS,DB,2024,10.0,68.8,,"forty, ten_yd_split"
+57428,Brady Latham,G,OL,2024,34.2,45.1,"short_shuttle, three_cone",ten_yd_split
+57434,Leonard Taylor,DT,DL,2024,13.1,28.4,"time_to_pressure_mean, tackles_per_game","player_get_off_mean, three_cone"
+57436,Eric Watts,DE,DL,2024,48.8,28.4,"vertical, trk_peak_s","player_get_off_mean, bench_reps"
+57441,Nelson Ceaser,DE,DL,2024,12.0,28.4,three_cone,"bench_reps, vertical"
+57444,Garret Greenfield,T,OL,2024,22.6,45.1,ten_yd_split,"short_shuttle, three_cone"
+57473,Fabien Lovett,DT,DL,2024,13.4,28.4,,
+57478,Christian Roland-Wallace,CB,DB,2024,6.2,68.8,"forced_fumbles_per_game, trk_peak_s","trk_top_s, tackles_per_game"
+57565,Isaiah Williams,WR,WR,2024,15.0,35.6,"three_cone, separation_mean","trk_peak_s, forty"
+57577,Keith Randolph,DT,DL,2024,7.6,28.4,,"broad_jump, forty"
+57581,Keaton Bills,G,OL,2024,7.2,45.1,,"ten_yd_split, short_shuttle"
+57598,Isaiah Johnson,CB,DB,2024,10.6,68.8,"broad_jump, vertical","forty, ten_yd_split"
+57599,Matthew Jones,G,OL,2024,17.4,45.1,,"three_cone, ten_yd_split"
+57606,Jalen Coker,WR,WR,2024,48.4,35.6,"vertical, rec_yards_per_game","forty, trk_top_s"
+57628,Javion Cohen,G,OL,2024,14.6,45.1,,bench_reps
+57637,Myles Murphy,DT,DL,2024,6.6,28.4,,"ten_yd_split, forty"
+57649,Brevyn Spann-Ford,TE,TE,2024,8.8,76.0,"epa_per_play, targets_per_route","three_cone, ten_yd_split"
+57654,Andrew Coker,T,OL,2024,13.0,45.1,,"short_shuttle, three_cone"
+57660,Lideatrick Griffin,WR,WR,2024,10.9,35.6,"forty, broad_jump","short_shuttle, three_cone"
+57678,Josh Proctor,DB,DB,2024,10.6,68.8,ten_yd_split,"vertical, forty"
+57687,Frank Crum,T,OL,2024,82.9,45.1,"sack_allowed_rate, time_to_pressure_allowed_mean","bench_reps, peak_pressure_prob_mean"
+57721,Demani Richardson,FS,DB,2024,0.8,68.8,"forced_fumbles_per_game, ten_yd_split","trk_peak_s, vertical"
+57738,Millard Bradford,FS,DB,2024,10.5,68.8,"forty, vertical",ten_yd_split
+57741,Dallin Holker,TE,TE,2024,4.0,76.0,"three_cone, short_shuttle","ten_yd_split, separation_mean"
+57743,Trajan Jeffcoat,DE,DL,2024,16.7,28.4,"broad_jump, forty",bench_reps
+57796,Karsen Barnhart,T,OL,2024,29.6,45.1,"ten_yd_split, short_shuttle",three_cone
+57824,Marcus Rosemy-Jacksaint,WR,WR,2024,12.1,35.6,,"broad_jump, vertical"
+57854,Charles Turner,C,OL,2024,30.3,45.1,short_shuttle,three_cone
+57863,Drake Nugent,C,OL,2024,24.9,45.1,"three_cone, short_shuttle","ten_yd_split, bench_reps"
+57874,Trey Knox,TE,TE,2024,6.7,76.0,three_cone,"short_shuttle, vertical"
+57877,Dwight McGlothern,CB,DB,2024,0.2,68.8,"ten_yd_split, forced_fumbles_per_game","trk_peak_s, trk_top_s"
+57911,Josh Wallace,CB,DB,2024,2.0,68.8,forced_fumbles_per_game,"assists_per_game, trk_top_s"
+58206,Will Campbell,T,OL,2025,22.2,45.1,"epa_per_play, ten_yd_split","peak_pressure_prob_mean, sack_allowed_rate"
+58209,Armand Membou,T,OL,2025,52.6,45.1,"bench_reps, ten_yd_split","sack_allowed_rate, epa_per_play"
+58211,Kelvin Banks,T,OL,2025,14.9,45.1,"short_shuttle, trk_peak_s","peak_pressure_prob_mean, epa_per_play"
+58214,Tyler Booker,G,OL,2025,8.9,45.1,"trk_peak_s, pressure_allowed_rate","ten_yd_split, three_cone"
+58220,Grey Zabel,G,OL,2025,44.6,45.1,"peak_pressure_prob_mean, pressure_allowed_rate",
+58226,Donovan Jackson,G,OL,2025,25.6,45.1,time_to_pressure_allowed_mean,"trk_peak_s, pressure_allowed_rate"
+58229,Malaki Starks,FS,DB,2025,61.8,68.8,"forced_fumbles_per_game, ten_yd_split","three_cone, short_shuttle"
+58230,Tyleik Williams,DT,DL,2025,8.1,28.4,"tfl_per_game, sacks_per_game","trk_peak_s, trk_peak_a"
+58231,Josh Conerly,T,OL,2025,66.5,45.1,"ten_yd_split, time_to_pressure_allowed_mean","sack_allowed_rate, pressure_allowed_rate"
+58232,Maxwell Hairston,CB,DB,2025,6.0,68.8,"forty, ten_yd_split","assists_per_game, tackles_per_game"
+58239,Jayden Higgins,WR,WR,2025,35.4,35.6,"vertical, broad_jump","separation_mean, yac_mean"
+58242,Jonah Savaiinaea,G,OL,2025,31.7,45.1,"ten_yd_split, trk_peak_s","sack_allowed_rate, time_to_pressure_allowed_mean"
+58244,Luther Burden,WR,WR,2025,54.9,35.6,"yac_mean, targets_per_route","ten_yd_split, trk_peak_s"
+58247,Mason Taylor,TE,TE,2025,64.0,76.0,"rec_yards_per_game, targets_per_route","yac_mean, epa_per_play"
+58248,Alfred Collins,DT,DL,2025,6.5,28.4,sacks_per_game,"broad_jump, vertical"
+58249,Donovan Ezeiruaku,DE,DL,2025,45.6,28.4,"three_cone, tfl_per_game",bench_reps
+58251,Terrance Ferguson,TE,TE,2025,28.5,76.0,"ten_yd_split, trk_peak_s","separation_mean, yac_mean"
+58253,Aireontae Ersery,T,OL,2025,18.3,45.1,"ten_yd_split, pressure_allowed_rate","short_shuttle, time_to_pressure_allowed_mean"
+58256,Nic Scourton,OLB,LB,2025,20.1,67.0,"trk_peak_a, sacks_per_game","time_to_pressure_mean, trk_peak_s"
+58257,Oluwafemi Oladejo,OLB,LB,2025,15.3,67.0,"vertical, time_to_pressure_mean","trk_peak_s, trk_peak_a"
+58259,Anthony Belton,T,OL,2025,36.2,45.1,"time_to_pressure_allowed_mean, sack_allowed_rate","peak_pressure_prob_mean, pressure_allowed_rate"
+58261,Ozzy Trapilo,T,OL,2025,35.7,45.1,"trk_peak_s, epa_per_play","bench_reps, three_cone"
+58262,Tate Ratledge,G,OL,2025,32.1,45.1,"ten_yd_split, pressure_allowed_rate","time_to_pressure_allowed_mean, trk_peak_s"
+58263,Jack Bech,WR,WR,2025,10.3,35.6,"three_cone, yac_over_expected_mean","trk_top_s, separation_mean"
+58266,Trey Amos,CB,DB,2025,10.2,68.8,"forced_fumbles_per_game, trk_top_s","ten_yd_split, vertical"
+58270,Darius Alexander,DT,DL,2025,16.3,28.4,"bench_reps, sacks_per_game","trk_peak_s, trk_peak_a"
+58271,Ashton Gillotte,DE,DL,2025,27.0,28.4,"vertical, trk_peak_s",time_to_pressure_mean
+58272,Harold Fannin,TE,TE,2025,96.2,76.0,"rec_yards_per_game, targets_per_route","epa_per_play, trk_peak_s"
+58273,Darien Porter,CB,DB,2025,21.6,68.8,"forty, ten_yd_split","trk_top_s, trk_peak_s"
+58274,Kyle Williams,WR,WR,2025,12.7,35.6,"yac_over_expected_mean, yac_mean","broad_jump, targets_per_route"
+58275,Isaac TeSlaa,WR,WR,2025,21.6,35.6,"short_shuttle, ten_yd_split","separation_mean, targets_per_route"
+58277,Landon Jackson,DE,DL,2025,11.0,28.4,"broad_jump, vertical","tackles_per_game, tfl_per_game"
+58278,Azareye'h Thomas,CB,DB,2025,12.6,68.8,"trk_top_s, tfl_per_game","tackles_per_game, broad_jump"
+58279,Pat Bryant,WR,WR,2025,19.3,35.6,"yac_over_expected_mean, yac_mean","forty, ten_yd_split"
+58282,Princely Umanmielen,OLB,LB,2025,11.5,67.0,"vertical, trk_peak_s","three_cone, forty"
+58283,Jordan Burch,OLB,LB,2025,7.3,67.0,,"ten_yd_split, trk_peak_s"
+58284,Jaylin Noel,WR,WR,2025,30.9,35.6,"broad_jump, vertical","yac_over_expected_mean, trk_peak_s"
+58286,Dylan Fairchild,G,OL,2025,26.9,45.1,"pressure_allowed_rate, sack_allowed_rate","trk_peak_s, time_to_pressure_allowed_mean"
+58290,Nohl Williams,CB,DB,2025,10.6,68.8,"tfl_per_game, forced_fumbles_per_game","broad_jump, vertical"
+58293,Caleb Ransaw,FS,DB,2025,16.0,68.8,"forty, vertical",
+58294,Wyatt Milum,G,OL,2025,4.5,45.1,"sack_allowed_rate, time_to_pressure_allowed_mean","epa_per_play, pressure_allowed_rate"
+58296,Emery Jones,G,OL,2025,26.4,45.1,"sack_allowed_rate, pressure_allowed_rate","epa_per_play, time_to_pressure_allowed_mean"
+58298,Jonas Sanker,SS,DB,2025,74.1,68.8,"forced_fumbles_per_game, ten_yd_split",trk_peak_s
+58300,Jared Wilson,G,OL,2025,54.4,45.1,"ten_yd_split, epa_per_play","sack_allowed_rate, pressure_allowed_rate"
+58302,Jaylin Smith,CB,DB,2025,0.2,68.8,"forced_fumbles_per_game, forty","trk_top_s, ten_yd_split"
+58303,Caleb Rogers,G,OL,2025,27.3,45.1,"short_shuttle, three_cone","sack_allowed_rate, epa_per_play"
+58305,Upton Stout,CB,DB,2025,89.0,68.8,"assists_per_game, tfl_per_game",short_shuttle
+58307,Tai Felton,WR,WR,2025,10.5,35.6,"forty, ten_yd_split","trk_top_s, trk_peak_s"
+58308,Chimere Dike,WR,WR,2025,34.7,35.6,"forty, ten_yd_split","epa_per_play, yac_over_expected_mean"
+58311,Craig Woodson,SS,DB,2025,53.5,68.8,"assists_per_game, forced_fumbles_per_game","trk_top_s, vertical"
+58313,Dont'e Thornton,WR,WR,2025,8.1,35.6,"forty, ten_yd_split","separation_mean, vertical"
+58314,Deone Walker,DT,DL,2025,25.0,28.4,"tfl_per_game, tackles_per_game","vertical, broad_jump"
+58315,Arian Smith,WR,WR,2025,11.0,35.6,"trk_top_s, forty","targets_per_route, rec_yards_per_game"
+58316,Ty Robinson,DT,DL,2025,7.7,28.4,"bench_reps, broad_jump","tackles_per_game, tfl_per_game"
+58318,C.J. West,DT,DL,2025,14.8,28.4,"time_to_pressure_mean, vertical","trk_peak_a, trk_peak_s"
+58323,Billy Bowman,CB,DB,2025,78.3,68.8,"forced_fumbles_per_game, trk_peak_s","vertical, broad_jump"
+58325,Gunnar Helm,TE,TE,2025,43.1,76.0,"targets_per_route, separation_mean","ten_yd_split, vertical"
+58326,David Walker,OLB,LB,2025,17.5,67.0,"three_cone, short_shuttle","broad_jump, ten_yd_split"
+58327,Lathan Ransom,SS,DB,2025,12.9,68.8,"trk_peak_s, forced_fumbles_per_game","tackles_per_game, trk_top_s"
+58328,Jack Sawyer,OLB,LB,2025,14.9,67.0,"trk_peak_s, time_to_pressure_mean","trk_peak_a, tfl_per_game"
+58329,Barryn Sorrell,DE,DL,2025,29.4,28.4,"three_cone, broad_jump","time_to_pressure_mean, tackles_per_game"
+58330,Kyle Kennard,OLB,LB,2025,5.5,67.0,"player_get_off_mean, trk_peak_a","forty, tackles_per_game"
+58332,Jalen Travis,T,OL,2025,5.8,45.1,"sack_allowed_rate, bench_reps","time_to_pressure_allowed_mean, trk_peak_s"
+58333,Jaylin Lane,WR,WR,2025,31.1,35.6,"forty, ten_yd_split","yac_over_expected_mean, yac_mean"
+58336,Quincy Riley,CB,DB,2025,9.1,68.8,"forced_fumbles_per_game, trk_top_s","assists_per_game, trk_peak_s"
+58338,Jalen Royals,WR,WR,2025,5.5,35.6,"ten_yd_split, separation_mean","epa_per_play, rec_yards_per_game"
+58340,Tonka Hemingway,DT,DL,2025,39.6,28.4,"sacks_per_game, tfl_per_game","time_to_pressure_mean, trk_peak_a"
+58341,Elic Ayomanor,WR,WR,2025,35.8,35.6,"rec_yards_per_game, targets_per_route","trk_top_s, ten_yd_split"
+58342,Joshua Farmer,DT,DL,2025,8.9,28.4,"trk_peak_a, trk_peak_s","player_get_off_mean, vertical"
+58343,Jordan Watkins,WR,WR,2025,8.6,35.6,"trk_peak_s, forty","yac_mean, broad_jump"
+58344,Tyrion Ingram-Dawkins,DE,DL,2025,7.8,28.4,"broad_jump, vertical","player_get_off_mean, trk_peak_s"
+58345,Cam Jackson,DT,DL,2025,2.1,28.4,,"player_get_off_mean, broad_jump"
+58346,Carson Vinson,T,OL,2025,17.6,45.1,three_cone,"trk_peak_s, ten_yd_split"
+58348,Jordan Phillips,DT,DL,2025,8.7,28.4,bench_reps,"three_cone, trk_peak_a"
+58350,Mac McWilliams,CB,DB,2025,0.4,68.8,"forty, forced_fumbles_per_game","trk_peak_s, tackles_per_game"
+58351,Bradyn Swinson,OLB,LB,2025,17.5,67.0,"player_get_off_mean, time_to_pressure_mean","tackles_per_game, tfl_per_game"
+58353,Ty Hamilton,NT,DL,2025,7.4,28.4,"trk_peak_a, trk_peak_s","tackles_per_game, time_to_pressure_mean"
+58358,Jalen Rivers,G,OL,2025,9.3,45.1,"epa_per_play, sack_allowed_rate","trk_peak_s, ten_yd_split"
+58359,Marcus Mbow,T,OL,2025,14.1,45.1,"trk_peak_s, epa_per_play","peak_pressure_prob_mean, pressure_allowed_rate"
+58360,Dante Trader,FS,DB,2025,13.2,68.8,"forced_fumbles_per_game, trk_peak_s","vertical, broad_jump"
+58362,Elijah Roberts,DE,DL,2025,17.3,28.4,"ten_yd_split, forty","trk_peak_s, trk_peak_a"
+58363,KeAndre Lambert-Smith,WR,WR,2025,6.7,35.6,"forty, trk_top_s","separation_mean, rec_yards_per_game"
+58365,Marques Sigle,SS,DB,2025,86.8,68.8,"forty, assists_per_game",trk_top_s
+58368,Mitchell Evans,TE,TE,2025,23.1,76.0,"ten_yd_split, separation_mean","yac_over_expected_mean, vertical"
+58369,Yahya Black,DT,DL,2025,2.6,28.4,tackles_per_game,"time_to_pressure_mean, forty"
+58370,Oronde Gadsden,TE,TE,2025,89.6,76.0,"rec_yards_per_game, yac_over_expected_mean","separation_mean, epa_per_play"
+58373,Drew Kendall,C,OL,2025,51.3,45.1,"sack_allowed_rate, peak_pressure_prob_mean","bench_reps, trk_peak_s"
+58374,Zah Frazier,CB,DB,2025,16.0,68.8,"forty, ten_yd_split",three_cone
+58375,Jordan Hancock,FS,DB,2025,1.4,68.8,"trk_peak_s, forced_fumbles_per_game","tackles_per_game, trk_top_s"
+58376,Miles Frazier,G,OL,2025,14.6,45.1,"epa_per_play, bench_reps","pressure_allowed_rate, sack_allowed_rate"
+58378,Jackson Hawes,TE,TE,2025,26.6,76.0,"epa_per_play, separation_mean","bench_reps, forty"
+58379,Denzel Burke,CB,DB,2025,23.1,68.8,"ten_yd_split, forced_fumbles_per_game","trk_peak_s, trk_top_s"
+58380,Robbie Ouzts,FB,OTHER,2025,1.8,62.9,"ngs_athleticism_score, bench_reps","epa_per_play, trk_peak_s"
+58381,Tyler Baron,DE,DL,2025,27.9,28.4,"ten_yd_split, forty","bench_reps, sacks_per_game"
+58382,Dorian Strong,CB,DB,2025,6.5,68.8,"forced_fumbles_per_game, tackles_per_game","assists_per_game, broad_jump"
+58383,Bilhal Kone,CB,DB,2025,10.3,68.8,"forty, broad_jump",vertical
+58392,Jaylen Reed,SS,DB,2025,68.5,68.8,"forced_fumbles_per_game, ten_yd_split","vertical, trk_peak_s"
+58395,Tim Smith,DT,DL,2025,13.4,28.4,,
+58396,Myles Hinton,T,OL,2025,18.0,45.1,,short_shuttle
+58401,Ahmed Hassanein,DE,DL,2025,20.7,28.4,"bench_reps, forty",
+58403,Warren Brinson,DT,DL,2025,7.1,28.4,"player_get_off_mean, time_to_pressure_mean","trk_peak_s, trk_peak_a"
+58405,Rayuan Lane,SS,DB,2025,0.4,68.8,"trk_peak_s, forced_fumbles_per_game","tackles_per_game, assists_per_game"
+58407,Gavin Bartholomew,TE,TE,2025,14.1,76.0,ten_yd_split,forty
+58408,LaJohntay Wester,WR,WR,2025,2.7,35.6,"trk_peak_s, separation_mean","targets_per_route, rec_yards_per_game"
+58413,Jimmy Horn,WR,WR,2025,10.1,35.6,"trk_top_s, trk_peak_s","yac_over_expected_mean, short_shuttle"
+58414,Antwaun Powell-Ryland,OLB,LB,2025,15.0,67.0,"vertical, broad_jump","ten_yd_split, forty"
+58415,Aeneas Peebles,DT,DL,2025,7.7,28.4,"time_to_pressure_mean, player_get_off_mean","tackles_per_game, tfl_per_game"
+58416,Hayden Conner,G,OL,2025,2.4,45.1,"sack_allowed_rate, epa_per_play","pressure_allowed_rate, peak_pressure_prob_mean"
+58417,Robert Longerbeam,CB,DB,2025,19.0,68.8,"broad_jump, ten_yd_split",
+58419,R.J. Mickens,FS,DB,2025,7.0,68.8,"vertical, forced_fumbles_per_game","trk_top_s, broad_jump"
+58423,Jack Nelson,T,OL,2025,27.2,45.1,,
+58424,Thomas Fidone,TE,TE,2025,0.7,76.0,"trk_peak_s, vertical","separation_mean, targets_per_route"
+58430,Kitan Crawford,FS,DB,2025,1.6,68.8,"vertical, short_shuttle","tackles_per_game, trk_top_s"
+58437,Hunter Wohler,SS,DB,2025,14.1,68.8,"three_cone, vertical","forty, broad_jump"
+58440,Tez Johnson,WR,WR,2025,25.7,35.6,"three_cone, separation_mean","forty, epa_per_play"
+58443,Ricky White,WR,WR,2025,10.4,35.6,,"forty, ten_yd_split"
+58445,Kaden Prather,WR,WR,2025,6.8,35.6,"ten_yd_split, forty","broad_jump, vertical"
+58447,Konata Mumpfield,WR,WR,2025,5.1,35.6,"yac_over_expected_mean, broad_jump","forty, separation_mean"
+58449,Dominic Lovett,WR,WR,2025,11.3,35.6,"forty, ten_yd_split","broad_jump, vertical"
+58452,Tommy Akingbesote,DT,DL,2025,8.7,28.4,,"broad_jump, vertical"
+58453,Moliki Matavao,TE,TE,2025,3.0,76.0,trk_peak_s,"epa_per_play, forty"
+58454,Connor Colby,G,OL,2025,19.0,45.1,"short_shuttle, sack_allowed_rate","time_to_pressure_allowed_mean, trk_peak_s"
+58455,John Williams,G,OL,2025,36.0,45.1,bench_reps,"three_cone, ten_yd_split"
+58458,Zeek Biggers,DT,DL,2025,9.9,28.4,"vertical, player_get_off_mean","time_to_pressure_mean, forty"
+58459,Fadil Diggs,OLB,LB,2025,6.3,67.0,"forty, ten_yd_split","trk_peak_s, trk_peak_a"
+58460,Luke Lachey,TE,TE,2025,8.6,76.0,vertical,"short_shuttle, three_cone"
+58476,Hollin Pierce,T,OL,2025,27.2,45.1,,
+58486,Nazir Stackhouse,DT,DL,2025,2.3,28.4,time_to_pressure_mean,"trk_peak_a, tackles_per_game"
+58490,Alijah Clark,FS,DB,2025,7.9,68.8,"trk_peak_s, trk_top_s","vertical, assists_per_game"
+58493,Traeshon Holden,WR,WR,2025,7.0,35.6,,"vertical, forty"
+58494,Josh Kelly,WR,WR,2025,5.1,35.6,,"forty, vertical"
+58497,Zy Alexander,DB,DB,2025,11.7,68.8,ten_yd_split,"vertical, broad_jump"
+58514,Elijhah Badger,WR,WR,2025,13.5,35.6,"forty, ten_yd_split",vertical
+58515,Jake Briningstool,TE,TE,2025,13.2,76.0,,"vertical, forty"
+58717,Jacolby George,WR,WR,2025,11.2,35.6,three_cone,"vertical, broad_jump"
+58721,Kobe Hudson,WR,WR,2025,10.0,35.6,,"forty, broad_jump"
+58734,Andrew Armstrong,WR,WR,2025,14.0,35.6,"short_shuttle, ten_yd_split","forty, three_cone"
+58737,Jalin Conyers,TE,TE,2025,14.1,76.0,"three_cone, vertical","ten_yd_split, forty"
+58751,Ja'Corey Brooks,WR,WR,2025,15.1,35.6,,
+58764,Ethan Downs,OLB,LB,2025,3.9,67.0,ten_yd_split,"player_get_off_mean, three_cone"
+58772,Jabbar Muhammad,CB,DB,2025,9.4,68.8,short_shuttle,"vertical, three_cone"
+58810,Eric Gregory,DT,DL,2025,3.6,28.4,"bench_reps, time_to_pressure_mean","player_get_off_mean, vertical"
+58825,Elijah Simmons,DT,DL,2025,2.0,28.4,vertical,"ten_yd_split, forty"
+58845,Payton Page,DT,DL,2025,24.6,28.4,"time_to_pressure_mean, tackles_per_game","trk_peak_s, trk_peak_a"
+58852,Eli Cox,C,OL,2025,36.4,45.1,"ten_yd_split, short_shuttle",
+58857,Junior Tafuna,DT,DL,2025,9.5,28.4,bench_reps,"ten_yd_split, vertical"
+58866,Jake Majors,C,OL,2025,23.5,45.1,,bench_reps
+58880,O'Donnell Fortune,DB,DB,2025,10.5,68.8,,"broad_jump, vertical"
+58883,Antwane Wells,WR,WR,2025,8.7,35.6,"ten_yd_split, broad_jump","forty, vertical"
+58896,Xavier Truss,T,OL,2025,22.5,45.1,,ten_yd_split
+58898,Clay Webb,G,OL,2025,39.4,45.1,"ten_yd_split, bench_reps",short_shuttle
+58901,Da'Quan Felton,WR,WR,2025,5.9,35.6,ten_yd_split,"three_cone, vertical"
+58926,Mello Dotson,DB,DB,2025,12.5,68.8,ten_yd_split,"forty, vertical"
+58931,Jah Joyner,DE,DL,2025,23.9,28.4,"forty, ten_yd_split",vertical
+58937,Tyler Batty,OLB,LB,2025,1.4,67.0,"tfl_per_game, broad_jump","trk_peak_a, ten_yd_split"
+58940,Logan Brown,T,OL,2025,39.7,45.1,"short_shuttle, ten_yd_split",three_cone
+58946,Joe Huber,G,OL,2025,6.5,45.1,"trk_peak_s, three_cone","sack_allowed_rate, time_to_pressure_allowed_mean"
+58950,Bryson Nesbit,TE,TE,2025,11.9,76.0,,"forty, ten_yd_split"
+58958,Brandon Crenshaw-Dickson,T,OL,2025,7.4,45.1,trk_peak_s,"three_cone, ten_yd_split"
+58961,Jermari Harris,DB,DB,2025,11.6,68.8,vertical,broad_jump
+58963,Cam Horsley,DT,DL,2025,13.1,28.4,"trk_peak_a, vertical","player_get_off_mean, broad_jump"
+58968,Xavier Restrepo,WR,WR,2025,18.6,35.6,"targets_per_route, trk_peak_s",yac_mean
+58973,Sebastian Castro,FS,DB,2025,5.1,68.8,,"vertical, ten_yd_split"
+58977,Roc Taylor,WR,WR,2025,6.8,35.6,ten_yd_split,"vertical, broad_jump"
+58987,Torricelli Simpkins,G,OL,2025,9.9,45.1,"sack_allowed_rate, peak_pressure_prob_mean","pressure_allowed_rate, trk_peak_s"
+58992,Cobee Bryant,CB,DB,2025,2.5,68.8,"forced_fumbles_per_game, tfl_per_game","assists_per_game, ten_yd_split"
+58994,Joshua Gray,G,OL,2025,34.0,45.1,ten_yd_split,
+58997,Nick Nash,WR,WR,2025,8.9,35.6,,"forty, vertical"
+58998,Joshua Simon,TE,TE,2025,11.7,76.0,"vertical, forty","three_cone, short_shuttle"
+59000,Malik Verdon,ILB,LB,2025,25.4,67.0,"three_cone, short_shuttle",
+59004,Isaiah Neyor,WR,WR,2025,18.6,35.6,"broad_jump, ten_yd_split",
+59026,C.J. Dippre,TE,TE,2025,7.6,76.0,"bench_reps, ten_yd_split",rec_yards_per_game
+59278,Isaiah Bond,WR,WR,2025,20.5,35.6,"trk_top_s, trk_peak_s","yac_over_expected_mean, epa_per_play"
