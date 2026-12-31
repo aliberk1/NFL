@@ -1,5 +1,5 @@
 function dependencies(body = "") {
-  const match = body.match(/<!--\s*depends-on:\s*([\d,\s]*)-->/);
+  const match = (body || "").match(/<!--\s*depends-on:\s*([\d,\s]*)-->/);
   return match ? [...new Set((match[1].match(/\d+/g) || []).map(Number))] : [];
 }
 

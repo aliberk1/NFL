@@ -57,3 +57,16 @@ test("PR requires an issue and blocks incomplete dependencies", async () => {
   await checkPullRequest(args);
   assert.equal(failures.length, 1);
 });
+
+test("issues with null or empty body do not throw in dependency parsing", async () => {
+  assert.deepEqual(dependencies(null), []);
+  assert.deepEqual(dependencies(undefined), []);
+  const issues = new Map([[33, { number: 33, body: null, state: "open", state_reason: null, assignees: [], labels: [] }]]);
+  const failures = [];
+  await checkPullRequest({
+    github: { rest: { issues: { get: async ({ issue_number }) => ({ data: issues.get(issue_number) }) } } },
+    context: { repo: { owner: "test", repo: "test" }, payload: { pull_request: { body: "Closes #33" } } },
+    core: { setFailed: text => failures.push(text), info: () => {} },
+  });
+  assert.equal(failures.length, 0);
+});
