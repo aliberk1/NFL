@@ -4,7 +4,7 @@ Bu klasör, **NFL Big Data Bowl 2027** için ana yarışma teslim adayı olarak 
 
 ## Klasör İçeriği
 
-- **`writeup_en.md`**: Kaggle Writeup yarışma metni (`< 2000` kelime sınırı içinde, 3 yayın kalitesinde görsel ve 2 kapsamlı tablo ile, doğrulanmış `yards` ve `yd/s` NGS fiziksel birimleriyle).
+- **`writeup_en.md`**: Kaggle Writeup yarışma metni (`< 2000` kelime sınırı içinde — hem boşluk hem tire bölen katı sayaçta güvenli aralıkta; **4 yayın kalitesinde görsel + 2 kapsamlı tablo = 6/9** ile, doğrulanmış `yards` ve `yd/s` NGS fiziksel birimleriyle).
 - **`mirror_phase_validation.ipynb` & `mirror_phase_validation.executed.ipynb`**: Ham yarışma CSV dosyalarından tüm faz ayrıştırmasını, 3-dril (`470` kayıt) denetimini, 2-tekrar güvenilirlik analizini, ikili ve sürekli NGS baskı olasılığı modellerini, erken maç hareketi (`0–1.5 s`) kontrolünü ve `400` tam yeniden eğitimli bootstrap belirsizlik analizini tek başına yeniden üreten CPU notebook'u.
 - **`mirror_explorer.html`**: 113 Offensive Lineman için iki dilli (`TR` / `EN`), yıl ve pozisyon filtreli, sıralama seçenekli etkileşimli saha izi ve hız fazı inceleyicisi.
 - **`figures/`**:
@@ -16,14 +16,16 @@ Bu klasör, **NFL Big Data Bowl 2027** için ana yarışma teslim adayı olarak 
 
 ## Kaggle Teslim Adımları
 
+Ayrıntılı, kopyala-yapıştır hazır teslim kılavuzu için **[KAGGLE_TESLIM_REHBERI.md](KAGGLE_TESLIM_REHBERI.md)** dosyasına bakın. Özet:
+
 1. `mirror_phase_validation.ipynb` dosyasını Kaggle Notebook olarak içe aktarın, **NFL Big Data Bowl 2027** veri setini bağlayın ve CPU ile **Save & Run All (Commit)** çalıştırıp Notebook'u **Public** yapın.
-2. Kaggle Writeup ekranında `writeup_en.md` metnini yapıştırın, `figures/` klasöründeki `mirror_phase_story.png`, `mirror_ranking_shift.png` ve `mirror_model_comparison.png` görsellerini yükleyin.
+2. Kaggle Writeup ekranında `writeup_en.md` metnini yapıştırın, `figures/` klasöründeki `mirror_phase_story.png`, `mirror_ranking_shift.png`, `mirror_model_comparison.png` ve `movement_bridge_results.png` görsellerini (isteğe bağlı olarak `mirror_phase_animation.gif` animasyonunu) yükleyin.
 3. Çalıştırılmış Public Kaggle Notebook bağlantısını ve isteğe bağlı ek dosya olarak `mirror_explorer.html` inceleyicisini Writeup'a ekleyin.
 
 ## Yerel Yeniden Üretim ve Doğrulama
 
 ```powershell
-D:\NFL\.venv\Scripts\python.exe scripts/build_mirror_notebook.py
-D:\NFL\.venv\Scripts\python.exe scripts/verify_mirror_notebook.py
-D:\NFL\.venv\Scripts\python.exe scripts/package_mirror_study.py
+.\.venv\Scripts\python.exe scripts/build_mirror_notebook.py
+.\.venv\Scripts\python.exe scripts/verify_mirror_notebook.py
+.\.venv\Scripts\python.exe scripts/package_mirror_study.py
 ```

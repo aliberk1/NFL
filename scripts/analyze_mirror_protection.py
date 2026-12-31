@@ -142,7 +142,7 @@ def main():
                    "Mirror phase includes the transition into exit until the geometric threshold is crossed.",
                    "The drill is coach-directed; faster movement can reflect different instructions."]}
     (OUT / "mirror_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.8))
+    fig, axes = plt.subplots(1, 3, figsize=(14.8, 5.0))
     panel_specs = [
         ("primary_with_duration", "A. Primary: Binary Pressure\n(Duration-Adjusted Residual, pp)"),
         ("sensitivity_without_duration", "B. Sensitivity: Binary Pressure\n(No Dropback-Duration Adjustment, pp)"),
@@ -153,20 +153,21 @@ def main():
                ("mirror_phase", "+ Mirror-Phase Features", "#176b87")]
     for ax, (variant, title) in zip(axes, panel_specs):
         selection = result.loc[result.variant.eq(variant)]
-        for i, (name, label, color) in enumerate(palette):
-            rows = selection.loc[selection.model.eq(name)].sort_values("test_year")
-            xpos = np.arange(2) + (i - 1) * .25
-            bars = ax.bar(xpos, rows.mae_pp, width=.24, label=label, color=color, edgecolor="white", linewidth=0.7)
-            for bar, val in zip(bars, rows.mae_pp):
-                ax.text(bar.get_x() + bar.get_width() / 2, val + 0.03, f"{val:.2f}",
-                        ha="center", va="bottom", fontsize=7.5, color="#1f2d3d", fontweight="semibold")
         mean_ref = selection.loc[selection.model.eq("mean_reference")].sort_values("test_year")
         for idx_yr, ref_val in enumerate(mean_ref.mae_pp):
-            ax.hlines(ref_val, idx_yr - 0.38, idx_yr + 0.38, colors="#7f8c8d", linestyles="--", linewidth=1.2,
-                      label="Training Mean Reference" if idx_yr == 0 else None)
+            ax.hlines(ref_val, idx_yr - 0.40, idx_yr + 0.40, colors="#5c6b7a", linestyles="--", linewidth=1.4,
+                      zorder=3, label="Training Mean Reference" if idx_yr == 0 else None)
+        for i, (name, label, color) in enumerate(palette):
+            rows = selection.loc[selection.model.eq(name)].sort_values("test_year")
+            xpos = np.arange(2) + (i - 1) * .26
+            bars = ax.bar(xpos, rows.mae_pp, width=.24, label=label, color=color, edgecolor="white", linewidth=0.7, zorder=2)
+            for bar, val in zip(bars, rows.mae_pp):
+                ax.text(bar.get_x() + bar.get_width() / 2, val + 0.045, f"{val:.3f}",
+                        ha="center", va="bottom", fontsize=7.3, color="#1f2d3d", fontweight="semibold", zorder=5,
+                        bbox=dict(facecolor="white", edgecolor="none", alpha=0.85, pad=0.8))
         ax.set_xticks([0, 1], ["2024 Rookie Class\n(Train: 17, Test: 16)", "2025 Rookie Class\n(Train: 33, Test: 17)"])
         ax.set_title(title, fontsize=10.5, fontweight="bold", pad=8)
-        ax.set_ylim(0, max(selection.mae_pp) * 1.22)
+        ax.set_ylim(0, max(selection.mae_pp) * 1.28)
         ax.grid(axis="y", linestyle=":", alpha=0.45)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)

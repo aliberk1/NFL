@@ -1,7 +1,7 @@
 {
   "status": "verified local research candidate; not a finalized or published competition entry",
-  "writeup_words": 1929,
-  "writeup_images": 3,
+  "writeup_words": 1793,
+  "writeup_images": 5,
   "verification": {
     "status": "passed",
     "execution_seconds": 133.42,
@@ -98,7 +98,7 @@
     },
     {
       "path": "reports/trenches/mirror_explorer.html",
-      "sha256": "88e27223ff6416d3bacc6641d357150dc3bd96d111ed9234d0c545a6b1a63935"
+      "sha256": "e16d8f88a74da107dabe5f457c4aeb96055ae4c3f77c4c832ae2279a3927c8a3"
     },
     {
       "path": "reports/trenches/mirror_feature_audit.json",
@@ -122,7 +122,7 @@
     },
     {
       "path": "reports/trenches/mirror_model_comparison.png",
-      "sha256": "e6fa21235b562af2774e26fb5539607d065ed4b5be25837d0e140a2c26ac8dfe"
+      "sha256": "cc476a3ff8b7d4343ca500277cd0340bd03a2b6663bf3dc832190099ff0e7059"
     },
     {
       "path": "reports/trenches/mirror_model_players.csv",
@@ -146,7 +146,7 @@
     },
     {
       "path": "reports/trenches/mirror_ranking_shift.png",
-      "sha256": "3f3fc01d1d418e359b340b5825af9e5f1d4c6784fe44279e6219efbcef7da4c2"
+      "sha256": "3f00900198904184bf0d69231353f190b337b077f64a17aceafbf157b8cc3465"
     },
     {
       "path": "reports/trenches/mirror_rejected.csv",
@@ -230,7 +230,7 @@
     },
     {
       "path": "scripts/analyze_mirror_protection.py",
-      "sha256": "46baabffb3e8be57a317241a7bac1593a96d29e92da2428e992bf4e5658bf868"
+      "sha256": "bb6e5a84feeb8b8e856fb595b13e2b83906d12b6cc62e645f886ca2f7d1fbd99"
     },
     {
       "path": "scripts/analyze_ol_movement.py",
@@ -254,11 +254,15 @@
     },
     {
       "path": "scripts/build_mirror_notebook.py",
-      "sha256": "9b00ded3972a4824abc57e36845008d4a45df5f69aa3719f628418ea241e5584"
+      "sha256": "3f3aca318c2fc3b65095878611d33521ed8ec5a03ff3808cf4b53c22c3a34972"
     },
     {
       "path": "scripts/build_submission_notebook.py",
       "sha256": "05a4142e69fed83b603cb5a141cc0cf4f4fdfd063d3d46f4ee231ab5c259bccc"
+    },
+    {
+      "path": "scripts/evaluate_similarity.py",
+      "sha256": "bebff489cfb7993ccfe7342cffaa8aa5a35de3f99d67dc2d1db649829bacd2f6"
     },
     {
       "path": "scripts/extract_mirror_features.py",
@@ -273,8 +277,12 @@
       "sha256": "8c0048a2ebf8b64189fa8d8cb4eab5204b29e183c4d776134c00a19c3fb33204"
     },
     {
+      "path": "scripts/measure_player_directory.py",
+      "sha256": "dd92e0cf6edc7c0fa3d82abdea036010652224d228e62315cf98a2ac63bf89c6"
+    },
+    {
       "path": "scripts/mirror_measurement_report.py",
-      "sha256": "b77cc190963cef52040949aef5c40f39f1d83f5a54066ad5179ce0b56bbcdbfb"
+      "sha256": "b05c66885f0fc88e8f5541f9720804190ea4a900e6869f10f7deb487dce81632"
     },
     {
       "path": "scripts/package_mirror_study.py",
@@ -287,6 +295,10 @@
     {
       "path": "scripts/prepare_ol_metadata.py",
       "sha256": "efcf110f0070f2a080f544b6a249f2e62faa165ad82805ea2615829343350a61"
+    },
+    {
+      "path": "scripts/smoke_chat_provider.py",
+      "sha256": "7684cea7fae97a360da69dc0ef0b4d12fc4487c6ec6aa5d228a993754581932c"
     },
     {
       "path": "scripts/speed_robustness.py",
@@ -314,15 +326,19 @@
     },
     {
       "path": "submission/receiver_speed_translation.ipynb",
-      "sha256": "898daacaf1e124a3dc7610ac1347a9f1c4e89cad88b47d02d085c04e5f4189ec"
+      "sha256": "234627bfa6726947c34a7b23e7ba66043fb841fd24ec6ff82d20cca67c98ba80"
     },
     {
       "path": "submission_mirror/figures/mirror_model_comparison.png",
-      "sha256": "e6fa21235b562af2774e26fb5539607d065ed4b5be25837d0e140a2c26ac8dfe"
+      "sha256": "cc476a3ff8b7d4343ca500277cd0340bd03a2b6663bf3dc832190099ff0e7059"
     },
     {
       "path": "submission_mirror/figures/mirror_phase_animation.gif",
       "sha256": "51d4342f36b546ce8a01dc10d2916c58b9d5ef4ee2b60feac2ba2dbde44ca676"
+    },
+    {
+      "path": "submission_mirror/figures/mirror_phase_animation_en.gif",
+      "sha256": "495b454173b4e66100af33a03cb65478a3e08c1ab51e27ebc135b14c475303b4"
     },
     {
       "path": "submission_mirror/figures/mirror_phase_story.png",
@@ -330,27 +346,31 @@
     },
     {
       "path": "submission_mirror/figures/mirror_ranking_shift.png",
-      "sha256": "3f3fc01d1d418e359b340b5825af9e5f1d4c6784fe44279e6219efbcef7da4c2"
+      "sha256": "3f00900198904184bf0d69231353f190b337b077f64a17aceafbf157b8cc3465"
     },
     {
       "path": "submission_mirror/figures/movement_bridge_results.png",
       "sha256": "3fa88e4d9d8998ff2f5555f7b39be697c72c7b4530e79ff2ba0e5f2795c67f53"
     },
     {
+      "path": "submission_mirror/KAGGLE_TESLIM_REHBERI.md",
+      "sha256": "402f86265a561446a8745016fda5c5922eff80a35d6126cd203cc9567d64e063"
+    },
+    {
       "path": "submission_mirror/mirror_explorer.html",
-      "sha256": "88e27223ff6416d3bacc6641d357150dc3bd96d111ed9234d0c545a6b1a63935"
+      "sha256": "e16d8f88a74da107dabe5f457c4aeb96055ae4c3f77c4c832ae2279a3927c8a3"
     },
     {
       "path": "submission_mirror/mirror_phase_validation.executed.ipynb",
-      "sha256": "a94366d0941d4e24395be5bd36261e16c7698f76d8dea958d96ffa026da8018c"
+      "sha256": "69b45836fef4c6aa39ee1d15d2960dc4170ce805612cf1c2e2ba07246979bf45"
     },
     {
       "path": "submission_mirror/mirror_phase_validation.ipynb",
-      "sha256": "6eb7b036b7dc597ba35e50af367079839c6fad712d64408460bbcbe8b843d7df"
+      "sha256": "f17316b93a273eb0eb41a89e3305c2bf2b70ef762bca44294b3d228fb4200fef"
     },
     {
       "path": "submission_mirror/README_TR.md",
-      "sha256": "a287f4b815b918380501fecb931155fe87ad222bf22ef622bc6d4cf0d2d7e599"
+      "sha256": "d4e1d1adfe282168f541883e731416f2614a8f40d758d1200a221cff066dc4cb"
     },
     {
       "path": "submission_mirror/verification.json",
@@ -358,7 +378,7 @@
     },
     {
       "path": "submission_mirror/writeup_en.md",
-      "sha256": "9e7697a7b5197b42306dc033316790a1b68db8662b9e9d1a8731db31e05fb556"
+      "sha256": "6a0318a4021dd233188069d6c40d760e9110066a1bb8d3067be58d3ed7d567b5"
     },
     {
       "path": "verification/mirror_result.json",
