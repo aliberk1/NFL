@@ -9,6 +9,16 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 
 
+TEXT_SUFFIXES = {".csv", ".html", ".ipynb", ".json", ".md", ".py", ".txt", ".yml", ".yaml"}
+
+
+def canonical_sha256(path: Path) -> str:
+    data = path.read_bytes()
+    if path.suffix.lower() in TEXT_SUFFIXES:
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
+
+
 def main():
     out = ROOT / "submission_mirror"
     checks = json.loads((ROOT / "verification/mirror_result.json").read_text(encoding="utf-8"))
@@ -58,7 +68,7 @@ h1,h2{line-height:1.25}a{color:#126b68}img{max-width:100%;height:auto;border-rad
     manifest = {"status": "verified local research candidate; not a finalized or published competition entry",
                 "writeup_words": len(text.split()), "writeup_images": len(image_links),
                 "verification": checks,
-                "files": [{"path": p.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(p.read_bytes()).hexdigest()}
+                "files": [{"path": p.relative_to(ROOT).as_posix(), "sha256": canonical_sha256(p)}
                           for p in sorted(files)]}
     manifest_path = out / "manifest.json"
     manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")

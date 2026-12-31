@@ -286,7 +286,7 @@
     },
     {
       "path": "scripts/package_mirror_study.py",
-      "sha256": "19bfdbf4382bc9da42f38c1fae223ebeaa88eaf707061799dfd63ee2deee16ae"
+      "sha256": "fb157c14312ea1b31df3a435119d891ae35ffd977b38cbca8f4c06b61db7a1e6"
     },
     {
       "path": "scripts/package_results.py",
