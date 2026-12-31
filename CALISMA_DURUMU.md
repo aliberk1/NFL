@@ -33,7 +33,7 @@ Projedeki tüm pozisyon grupları (`OL`, `WR`, `TE`, `DL`, `DB`) ve `43` Combine
 
 ## Temel Dosyalar ve Paketler
 
-- **Ana Teslim Klasörü:** `submission_mirror/` (`writeup_en.md`, `mirror_phase_validation.ipynb`, `mirror_phase_validation.executed.ipynb`, `mirror_explorer.html`, `figures/`, `verification.json`, `manifest.json`)
+- **Ana Teslim Klasörü:** `submission_mirror/` (`writeup_en.md`, `KAGGLE_TESLIM_REHBERI.md`, `mirror_phase_validation.ipynb`, `mirror_phase_validation.executed.ipynb`, `mirror_explorer.html`, `figures/`, `verification.json`, `manifest.json`)
 - **Ana Teslim ZIP Arşivi:** `NFL_2027_mirror_arastirma_paketi.zip`
 - **Yedek WR Teslim Klasörü ve ZIP Arşivi:** `submission/` ve `NFL_2027_teslim_paketi.zip`
 - **Tüm Deneylerin Kayıt Defteri:** `reports/experiment_register.md`

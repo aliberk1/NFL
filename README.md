@@ -45,6 +45,7 @@ Kodlar takip verisindeki hareketi fazlara ayırır; yanal hareket, yön değişt
 - [Çıktıları kaydedilmiş notebook](submission_mirror/mirror_phase_validation.executed.ipynb)
 - [Etkileşimli oyuncu inceleyicisi](submission_mirror/mirror_explorer.html): dosyayı indirip tarayıcıda açın; oyuncu, yıl ve pozisyona göre saha izi ve hız eğrilerini inceleyin.
 - [Teslim paketi ve yeniden üretim rehberi](submission_mirror/README_TR.md)
+- [Adım adım Kaggle teslim rehberi](submission_mirror/KAGGLE_TESLIM_REHBERI.md)
 
 ## 2. İkinci araştırma: WR hız transferi
 
