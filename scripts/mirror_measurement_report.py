@@ -126,21 +126,22 @@ def main():
     plt.close(fig)
 
     # Figure 2: mirror_ranking_shift.png (2-panel: Panel A Rank Shift + Panel B 3-Drill OL Suite Contamination)
-    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.2, 5.4), gridspec_kw={"width_ratios": [1.15, 1.0]})
+    fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(13.6, 5.8), gridspec_kw={"width_ratios": [1.12, 1.0]})
     year_colors = {2023: "#176b87", 2024: "#e07a2b", 2025: "#2e8b57"}
-    ax1.axvspan(75, 102, ymin=0, ymax=1, color="#e07a2b", alpha=0.07)
-    ax1.axhspan(75, 102, xmin=0, xmax=1, color="#176b87", alpha=0.07)
+    ax1.axvspan(75, 103, ymin=0, ymax=1, color="#e07a2b", alpha=0.07)
+    ax1.axhspan(75, 103, xmin=0, xmax=1, color="#176b87", alpha=0.07)
     ax1.axvline(75, color="#e07a2b", linestyle=":", linewidth=1.0, alpha=0.7)
     ax1.axhline(75, color="#176b87", linestyle=":", linewidth=1.0, alpha=0.7)
     for year, group in ranked.groupby("draft_year"):
         ax1.scatter(group.whole_drill_speed_percentile, group.lateral_speed_p75_percentile,
                     label=f"{year} (n={len(group)})", color=year_colors.get(year, "#334455"),
-                    s=44, alpha=.85, edgecolor="white", linewidth=0.5)
+                    s=46, alpha=.85, edgecolor="white", linewidth=0.5)
     ax1.plot([0, 100], [0, 100], "--", color="#7f8c8d", linewidth=1.1, label="Identity (no rank change)")
     callouts = [
-        ("Donovan Jackson", (14, 93)),
-        ("Dominick Puni", (18, 82)),
-        ("Darnell Wright", (32, 9)),
+        ("Donovan Jackson", (17, 94.5)),
+        ("Dominick Puni", (21, 82.5)),
+        ("Darnell Wright", (46, 17.5)),
+        ("Tyler Booker", (48, 5.0)),
     ]
     for cname, text_xy in callouts:
         hit = ranked.loc[ranked.display_name.eq(cname)]
@@ -151,7 +152,8 @@ def main():
                 xy=(r0.whole_drill_speed_percentile, r0.lateral_speed_p75_percentile),
                 xytext=text_xy,
                 fontsize=8, fontweight="semibold", color="#1f2d3d",
-                arrowprops=dict(arrowstyle="->", color="#526477", lw=0.9),
+                bbox=dict(boxstyle="round,pad=0.22", facecolor="white", edgecolor="#dce4ed", alpha=0.92),
+                arrowprops=dict(arrowstyle="->", color="#526477", lw=0.95, shrinkA=2, shrinkB=4),
             )
     ax1.set_xlim(0, 103)
     ax1.set_ylim(0, 103)
@@ -161,7 +163,7 @@ def main():
     ax1.grid(linestyle=":", alpha=0.45)
     ax1.spines["top"].set_visible(False)
     ax1.spines["right"].set_visible(False)
-    ax1.legend(title="Draft Class", fontsize=8, loc="lower right", frameon=True)
+    ax1.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=2, frameon=True)
 
     if suite_records:
         suite_df = pd.DataFrame(suite_records)
@@ -190,7 +192,7 @@ def main():
         ax2.text(abs(orig_r) * 100 + 1.5, bar.get_y() + bar.get_height() / 2, f"r = {orig_r:+.3f}",
                  va="center", ha="left", fontsize=8.5, fontweight="bold", color="#176b87")
     ax2.set_yticks(y_pos, short_labels, fontsize=9)
-    ax2.set_ylim(-0.55, 3.15)
+    ax2.set_ylim(-0.55, 3.25)
     ax2.invert_yaxis()
     ax2.set_xlim(0, 118)
     ax2.set_xlabel("Percentage (%) / Magnitude of Rank Correlation", fontsize=9.5)
@@ -198,10 +200,11 @@ def main():
     ax2.grid(axis="x", linestyle=":", alpha=0.45)
     ax2.spines["top"].set_visible(False)
     ax2.spines["right"].set_visible(False)
-    ax2.legend(fontsize=7.8, loc="lower right", frameon=True)
-    ax2.text(2, 2.72,
-             "2-Rep Repeatability (Pass Rush Drop, n=118 OL):\n• Exit sprint peak speed: r = +0.510\n• Kick-slide lateral speed: r = +0.104 (attenuates transfer)",
-             fontsize=7.6, color="#1f2d3d", bbox=dict(boxstyle="round,pad=0.38", facecolor="#f4f6f9", edgecolor="#cbd5e1"))
+    ax2.legend(fontsize=8, loc="upper center", bbox_to_anchor=(0.5, -0.15), ncol=1, frameon=True)
+    ax2.text(2.5, 2.95,
+             "2-Rep Repeatability (Pass Rush Drop, n = 118 OL):\n• Exit sprint peak speed: r = +0.510\n• Kick-slide lateral speed: r = +0.104 (attenuates transfer)",
+             fontsize=7.9, color="#1f2d3d", va="center",
+             bbox=dict(boxstyle="round,pad=0.42", facecolor="#f4f6f9", edgecolor="#cbd5e1"))
 
     fig.suptitle("Phase Contamination Distorts Rankings Across the Entire Offensive Line Combine Drill Suite",
                  fontsize=13, fontweight="bold", y=1.01)
@@ -210,7 +213,7 @@ def main():
     plt.close(fig)
 
     data = json.dumps(traces, ensure_ascii=False).replace("</", "<\\/")
-    page = '''<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    page = '''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NFL Big Data Bowl 2027 — OL Combine Phase Explorer</title>
 <style>
 :root{--bg:#f3f6f9;--card:#ffffff;--ink:#172638;--muted:#526477;--blue:#176b87;--orange:#e07a2b;--red:#b43b45;--border:#dce4ed}
@@ -294,7 +297,7 @@ th{background:#f8fafc;color:var(--muted);font-weight:600}
 </main>
 <script>
 const rawData=__DATA__;
-let lang='tr';
+let lang='en';
 const i18n={
   tr:{
     title:'En Hızlı Kısım Çıkış Sprinti: OL Combine Faz İnceleyici',
